@@ -93,10 +93,12 @@
       width: min(86vw, 330px);
       height: 100vh;
       height: 100dvh;
+      max-height: 100dvh;
       background: var(--bg-panel);
       border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
+      overflow: hidden;
       z-index: 1000;
       transform: translateX(-100%);
       transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
@@ -108,7 +110,7 @@
     }
 
     .sidebar-header {
-      flex-shrink: 0;
+      flex: 0 0 auto;
       padding: 12px 14px;
       background: linear-gradient(180deg, #151e31 0%, #111827 100%);
       border-bottom: 1px solid var(--border);
@@ -168,7 +170,7 @@
     }
 
     .sidebar-tools {
-      flex-shrink: 0;
+      flex: 0 0 auto;
       padding: 10px 12px;
       border-bottom: 1px solid var(--border);
       display: flex;
@@ -234,20 +236,23 @@
     .model-list {
       flex: 1 1 auto;
       min-height: 0;
+      height: 0;
       overflow-y: auto;
-      overscroll-behavior: contain;
+      overflow-x: hidden;
+      overscroll-behavior-y: contain;
       -webkit-overflow-scrolling: touch;
-      padding: 8px 10px calc(28px + env(safe-area-inset-bottom, 0px));
+      touch-action: pan-y;
+      padding: 8px 10px calc(96px + env(safe-area-inset-bottom, 24px));
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
 
     .cat-accordion {
+      flex: 0 0 auto;
       border: 1px solid var(--border);
       border-radius: 10px;
       background: var(--bg-card-alt);
-      overflow: hidden;
       transition: border-color 0.15s;
     }
 
@@ -328,6 +333,8 @@
 
     .cat-body {
       display: none;
+      max-height: none;
+      overflow: visible;
       padding: 4px 6px 6px;
       border-top: 1px solid rgba(37, 51, 77, 0.7);
       background: rgba(9, 13, 22, 0.35);
@@ -3829,12 +3836,21 @@
         `;
 
         triggerBtn.addEventListener("click", () => {
-          if (expandedCategories.has(cat)) {
-            expandedCategories.delete(cat);
-          } else {
+          const willExpand = !expandedCategories.has(cat);
+          if (willExpand) {
             expandedCategories.add(cat);
+          } else {
+            expandedCategories.delete(cat);
           }
           renderSidebar(modelSearchEl.value);
+          if (willExpand) {
+            requestAnimationFrame(() => {
+              const targetAcc = modelListEl.querySelector(`[data-cat="${CSS.escape(cat)}"]`);
+              if (targetAcc) {
+                targetAcc.scrollIntoView({ block: "nearest", behavior: "smooth" });
+              }
+            });
+          }
         });
 
         const bodyDiv = document.createElement("div");
@@ -3857,6 +3873,7 @@
 
         accDiv.appendChild(triggerBtn);
         accDiv.appendChild(bodyDiv);
+        accDiv.dataset.cat = cat;
         modelListEl.appendChild(accDiv);
       });
     }
