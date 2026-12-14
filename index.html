@@ -3,30 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Options Pricing & Quantitative Analytics Suite</title>
+  <title>Options Pricing & Quantitative Analytics Suite | Haug Quant Engine</title>
   <style>
+    /* =========================================================================
+       1. HIGH-CONTRAST FINANCIAL TERMINAL COLOR TOKENS (100% Self-Contained)
+       ========================================================================= */
     :root {
-      --bg-app: #0b0f17;
+      --bg-app: #090d16;
       --bg-panel: #111827;
-      --bg-card: #161f33;
-      --bg-input: #0f1624;
-      --bg-hover: #1e293b;
-      --border: #24314a;
-      --border-focus: #3b82f6;
-      --text-primary: #f1f5f9;
-      --text-secondary: #94a3b8;
-      --text-muted: #64748b;
+      --bg-card: #172136;
+      --bg-card-alt: #131c2e;
+      --bg-input: #0b1120;
+      --bg-hover: #1e2b45;
+      --border: #25334d;
+      --border-bright: #334669;
+      --border-focus: #38bdf8;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #7c8ea8;
       --accent: #3b82f6;
-      --accent-hover: #2563eb;
-      --accent-glow: rgba(59, 130, 246, 0.22);
+      --accent-cyan: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.18);
       --green: #10b981;
-      --red: #ef4444;
+      --green-soft: rgba(16, 185, 129, 0.15);
+      --red: #f43f5e;
+      --red-soft: rgba(244, 63, 94, 0.15);
       --amber: #f59e0b;
-      --purple: #8b5cf6;
-      --cyan: #06b6d4;
-      --sidebar-width: 300px;
-      --topbar-height: 54px;
-      --bottombar-height: 62px;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --purple: #a855f7;
+      --sidebar-width: 310px;
+      --topbar-height: 52px;
+      --bottombar-height: 58px;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
@@ -43,7 +50,7 @@
       background-color: var(--bg-app);
       color: var(--text-primary);
       font-family: var(--font-sans);
-      font-size: 14px;
+      font-size: 13.5px;
       line-height: 1.45;
       overflow-x: hidden;
     }
@@ -52,7 +59,9 @@
       overflow: hidden;
     }
 
-    /* ================= LAYOUT SHELL ================= */
+    /* =========================================================================
+       2. APP SHELL & ACCORDION SIDEBAR DRAWER
+       ========================================================================= */
     .app-shell {
       display: flex;
       min-height: 100dvh;
@@ -60,7 +69,22 @@
       background: var(--bg-app);
     }
 
-    /* ================= SIDEBAR (DRAWER ON MOBILE/TABLET, FIXED ON DESKTOP) ================= */
+    .sidebar-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 14, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 990;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .sidebar-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
     .sidebar {
       position: fixed;
       top: 0;
@@ -76,32 +100,17 @@
       z-index: 1000;
       transform: translateX(-100%);
       transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
-      box-shadow: 12px 0 36px rgba(0, 0, 0, 0.55);
+      box-shadow: 16px 0 40px rgba(0, 0, 0, 0.65);
     }
 
     .sidebar.open {
       transform: translateX(0);
     }
 
-    .sidebar-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(3, 7, 18, 0.68);
-      backdrop-filter: blur(3px);
-      z-index: 990;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.22s ease;
-    }
-
-    .sidebar-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
     .sidebar-header {
       flex-shrink: 0;
-      padding: 14px 16px;
+      padding: 12px 14px;
+      background: linear-gradient(180deg, #151e31 0%, #111827 100%);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -117,10 +126,10 @@
     }
 
     .brand-icon {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #3b82f6, #06b6d4);
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #3b82f6 0%, #38bdf8 55%, #10b981 100%);
       display: grid;
       place-items: center;
       font-weight: 800;
@@ -128,25 +137,25 @@
       color: #fff;
       font-size: 13px;
       flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
     }
 
     .brand-title {
       font-weight: 700;
       font-size: 14px;
       color: var(--text-primary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      letter-spacing: -0.01em;
     }
 
     .brand-sub {
       font-size: 11px;
-      color: var(--text-muted);
+      color: var(--accent-cyan);
+      font-family: var(--font-mono);
     }
 
     .btn-close-drawer {
       background: var(--bg-card);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-bright);
       color: var(--text-secondary);
       width: 32px;
       height: 32px;
@@ -154,14 +163,18 @@
       display: grid;
       place-items: center;
       cursor: pointer;
-      font-size: 16px;
+      font-size: 15px;
       flex-shrink: 0;
     }
 
-    .search-box {
+    .sidebar-tools {
       flex-shrink: 0;
-      padding: 10px 14px;
+      padding: 10px 12px;
       border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #0e1422;
     }
 
     .search-input {
@@ -169,17 +182,55 @@
       background: var(--bg-input);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 8px 12px;
+      padding: 7px 11px;
       color: var(--text-primary);
-      font-size: 16px; /* prevent iOS auto-zoom */
+      font-size: 16px;
       outline: none;
-      transition: border-color 0.15s;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
 
     .search-input:focus {
       border-color: var(--border-focus);
+      box-shadow: 0 0 0 2px var(--accent-glow);
     }
 
+    .sidebar-toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .model-counter {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+    }
+
+    .accordion-controls {
+      display: flex;
+      gap: 4px;
+    }
+
+    .btn-mini {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-mini:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+      border-color: var(--accent-cyan);
+    }
+
+    /* Accordion Category Navigation List */
     .model-list {
       flex: 1 1 auto;
       min-height: 0;
@@ -187,31 +238,105 @@
       overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
       padding: 8px 10px calc(28px + env(safe-area-inset-bottom, 0px));
-    }
-
-    .cat-group {
-      margin-bottom: 10px;
-    }
-
-    .cat-header {
-      padding: 6px 8px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--cyan);
       display: flex;
-      justify-content: space-between;
-      align-items: center;
+      flex-direction: column;
+      gap: 6px;
     }
 
-    .cat-count {
-      background: rgba(6, 182, 212, 0.14);
-      color: var(--cyan);
-      padding: 1px 6px;
-      border-radius: 999px;
+    .cat-accordion {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-card-alt);
+      overflow: hidden;
+      transition: border-color 0.15s;
+    }
+
+    .cat-accordion.expanded {
+      border-color: var(--border-bright);
+      background: #141e33;
+    }
+
+    .cat-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 9px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text-primary);
+      transition: background 0.15s;
+    }
+
+    .cat-trigger:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .cat-trigger-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .cat-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .cat-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cat-trigger-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .cat-badge {
       font-family: var(--font-mono);
       font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .cat-arrow {
+      font-size: 10px;
+      color: var(--text-muted);
+      transition: transform 0.2s ease;
+      display: inline-block;
+    }
+
+    .cat-accordion.expanded .cat-arrow {
+      transform: rotate(90deg);
+      color: var(--accent-cyan);
+    }
+
+    .cat-body {
+      display: none;
+      padding: 4px 6px 6px;
+      border-top: 1px solid rgba(37, 51, 77, 0.7);
+      background: rgba(9, 13, 22, 0.35);
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .cat-accordion.expanded .cat-body {
+      display: flex;
     }
 
     .model-item {
@@ -219,15 +344,14 @@
       text-align: left;
       background: transparent;
       border: 1px solid transparent;
-      border-radius: 8px;
-      padding: 8px 10px;
-      margin-bottom: 3px;
+      border-radius: 7px;
+      padding: 7px 9px;
       color: var(--text-secondary);
       cursor: pointer;
       display: flex;
       flex-direction: column;
       gap: 2px;
-      transition: all 0.15s;
+      transition: all 0.14s;
     }
 
     .model-item:hover {
@@ -236,28 +360,30 @@
     }
 
     .model-item.active {
-      background: rgba(59, 130, 246, 0.14);
-      border-color: rgba(59, 130, 246, 0.45);
-      color: var(--text-primary);
+      background: linear-gradient(90deg, rgba(59, 130, 246, 0.22), rgba(56, 189, 248, 0.1));
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #ffffff;
     }
 
     .model-item-name {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       line-height: 1.3;
     }
 
     .model-item-fn {
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-muted);
     }
 
     .model-item.active .model-item-fn {
-      color: #60a5fa;
+      color: var(--accent-cyan);
     }
 
-    /* ================= MAIN CONTENT AREA ================= */
+    /* =========================================================================
+       3. TOPBAR & MAIN WORKSPACE
+       ========================================================================= */
     .main-wrapper {
       flex: 1 1 auto;
       min-width: 0;
@@ -271,8 +397,8 @@
       top: 0;
       z-index: 50;
       height: var(--topbar-height);
-      background: rgba(17, 24, 39, 0.9);
-      backdrop-filter: blur(10px);
+      background: rgba(17, 24, 39, 0.92);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 0 14px;
       display: flex;
@@ -289,22 +415,19 @@
     }
 
     .btn-menu {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-primary);
-      padding: 7px 11px;
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      border: 1px solid #3b82f6;
+      color: #ffffff;
+      padding: 6px 11px;
       border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 12.5px;
+      font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 6px;
       flex-shrink: 0;
-    }
-
-    .btn-menu:hover {
-      border-color: var(--accent);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
     }
 
     .current-model-pill {
@@ -324,7 +447,7 @@
 
     .current-model-cat {
       font-size: 11px;
-      color: var(--text-muted);
+      color: var(--accent-cyan);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -333,13 +456,13 @@
     .topbar-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       flex-shrink: 0;
     }
 
     .btn-action {
       background: var(--bg-card);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-bright);
       color: var(--text-secondary);
       padding: 6px 10px;
       border-radius: 8px;
@@ -347,56 +470,56 @@
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
     .btn-action:hover {
       color: var(--text-primary);
-      border-color: var(--accent);
+      border-color: var(--accent-cyan);
+      background: var(--bg-hover);
     }
 
     .btn-action.primary {
-      background: var(--accent);
-      border-color: var(--accent);
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      border-color: var(--accent-cyan);
       color: #fff;
     }
 
-    .btn-action.primary:hover {
-      background: var(--accent-hover);
-    }
-
-    /* ================= WORKSPACE GRID ================= */
+    /* =========================================================================
+       4. COMPACT WORKSPACE GRID (MOBILE / TABLET / DESKTOP)
+       ========================================================================= */
     .workspace {
       flex: 1 1 auto;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 14px;
-      padding: 14px 14px calc(var(--bottombar-height) + 18px + env(safe-area-inset-bottom, 0px));
+      gap: 12px;
+      padding: 12px 12px calc(var(--bottombar-height) + 16px + env(safe-area-inset-bottom, 0px));
       width: 100%;
     }
 
     .pane {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 10px;
       min-width: 0;
     }
 
-    /* Mobile Tab Visibility */
     @media (max-width: 767px) {
       .pane.mobile-hidden {
         display: none !important;
       }
     }
 
-    /* ================= CARDS & FORM CONTROLS ================= */
     .card {
       background: var(--bg-panel);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px 16px;
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .card-header {
@@ -404,8 +527,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      border-bottom: 1px solid rgba(36, 49, 74, 0.7);
-      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(37, 51, 77, 0.75);
+      padding-bottom: 7px;
     }
 
     .card-title {
@@ -420,26 +543,52 @@
     .fn-badge {
       font-family: var(--font-mono);
       font-size: 11px;
-      background: rgba(59, 130, 246, 0.14);
-      color: #60a5fa;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent-cyan);
       padding: 2px 8px;
       border-radius: 6px;
-      border: 1px solid rgba(59, 130, 246, 0.3);
+      border: 1px solid rgba(56, 189, 248, 0.32);
     }
 
     .model-desc {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--text-secondary);
-      line-height: 1.5;
+      line-height: 1.45;
     }
 
+    /* Quick Scenario Presets */
+    .preset-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .preset-btn {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border-bright);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--accent-cyan);
+      color: #fff;
+      background: var(--bg-hover);
+    }
+
+    /* Parameter Controls Grid */
     .params-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 12px;
+      gap: 9px;
     }
 
-    @media (min-width: 520px) {
+    @media (min-width: 500px) {
       .params-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -448,11 +597,16 @@
     .param-group {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
+      border-radius: 9px;
+      padding: 8px 10px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 5px;
+      transition: border-color 0.15s;
+    }
+
+    .param-group:focus-within {
+      border-color: var(--border-focus);
     }
 
     .param-group.full-span {
@@ -463,52 +617,52 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
     }
 
     .param-label {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       color: var(--text-secondary);
     }
 
     .param-symbol {
       font-family: var(--font-mono);
-      color: var(--cyan);
+      color: var(--accent-cyan);
       font-weight: 700;
       margin-right: 4px;
     }
 
     .param-number, .param-select {
       background: var(--bg-input);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-bright);
       border-radius: 6px;
       color: var(--text-primary);
       font-family: var(--font-mono);
-      font-size: 16px; /* prevent iOS zoom */
-      padding: 4px 8px;
+      font-size: 16px;
+      padding: 3px 7px;
       outline: none;
     }
 
     .param-number {
-      width: 96px;
+      width: 88px;
       text-align: right;
     }
 
     .param-select {
       width: 100%;
       font-family: var(--font-sans);
-      font-size: 14px;
-      padding: 7px 10px;
+      font-size: 13px;
+      padding: 6px 9px;
     }
 
     .param-number:focus, .param-select:focus {
-      border-color: var(--accent);
+      border-color: var(--accent-cyan);
     }
 
     .param-slider {
       width: 100%;
-      height: 24px;
+      height: 22px;
       -webkit-appearance: none;
       appearance: none;
       background: transparent;
@@ -517,202 +671,192 @@
 
     .param-slider::-webkit-slider-runnable-track {
       height: 5px;
-      background: #24314a;
+      background: #263552;
       border-radius: 999px;
     }
 
     .param-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
-      width: 18px;
-      height: 18px;
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
-      background: var(--accent);
-      border: 2px solid #fff;
-      margin-top: -6.5px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+      background: linear-gradient(135deg, #38bdf8, #3b82f6);
+      border: 2px solid #ffffff;
+      margin-top: -5.5px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
     }
 
     .param-slider::-moz-range-track {
       height: 5px;
-      background: #24314a;
+      background: #263552;
       border-radius: 999px;
     }
 
     .param-slider::-moz-range-thumb {
-      width: 18px;
-      height: 18px;
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
-      background: var(--accent);
-      border: 2px solid #fff;
+      background: #38bdf8;
+      border: 2px solid #ffffff;
     }
 
-    /* ================= RESULT HERO & GREEKS ================= */
-    .result-hero {
-      background: linear-gradient(145deg, #152238, #111827);
-      border: 1px solid rgba(59, 130, 246, 0.38);
+    /* =========================================================================
+       5. COMPACT RIGHT DASHBOARD: UNIFIED VALUATION + GREEKS + FILLING CHART
+       ========================================================================= */
+    .result-compact-banner {
+      background: linear-gradient(135deg, #132038 0%, #0f172a 100%);
+      border: 1px solid rgba(56, 189, 248, 0.38);
       border-radius: 12px;
-      padding: 16px;
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
     }
 
-    .price-row {
+    .result-top-split {
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
 
+    .price-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
     .price-label {
-      font-size: 12px;
-      color: var(--text-secondary);
+      font-size: 11px;
+      color: var(--accent-cyan);
       text-transform: uppercase;
       letter-spacing: 0.05em;
       font-weight: 700;
     }
 
+    .price-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
     .price-value {
       font-family: var(--font-mono);
-      font-size: clamp(26px, 4vw, 34px);
+      font-size: clamp(24px, 3.2vw, 32px);
       font-weight: 800;
-      color: #fff;
+      color: #ffffff;
       letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .status-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid rgba(16, 185, 129, 0.35);
     }
 
     .sub-metrics {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
 
     .metric-chip {
-      background: rgba(15, 22, 36, 0.75);
-      border: 1px solid var(--border);
+      background: rgba(11, 17, 32, 0.85);
+      border: 1px solid var(--border-bright);
       border-radius: 8px;
-      padding: 6px 10px;
+      padding: 5px 10px;
       display: flex;
       flex-direction: column;
-      gap: 2px;
-      min-width: 110px;
-      flex: 1;
+      gap: 1px;
+      min-width: 96px;
     }
 
     .metric-chip span:first-child {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-muted);
     }
 
     .metric-chip span:last-child {
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--text-primary);
+    }
+
+    /* Compact Inline 6-Column Greeks Bar */
+    .greeks-strip {
+      border-top: 1px solid rgba(37, 51, 77, 0.8);
+      padding-top: 8px;
     }
 
     .greeks-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
+      gap: 6px;
     }
 
-    @media (min-width: 560px) {
+    @media (min-width: 600px) {
       .greeks-grid {
         grid-template-columns: repeat(6, minmax(0, 1fr));
       }
     }
 
     .greek-box {
-      background: var(--bg-card);
+      background: rgba(11, 17, 32, 0.72);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
+      border-radius: 7px;
+      padding: 5px 8px;
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 1px;
     }
 
     .greek-name {
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
       color: var(--text-muted);
     }
 
     .greek-val {
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
-      color: var(--cyan);
     }
 
-    /* ================= CHART & MATRIX ================= */
-    .chart-card {
-      flex: 1 1 auto;
-      display: flex;
-      flex-direction: column;
-      min-height: 290px;
-    }
-
-    .chart-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .axis-btn {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      padding: 4px 9px;
-      border-radius: 6px;
-      font-size: 11.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .axis-btn.active {
-      background: rgba(59, 130, 246, 0.2);
-      border-color: var(--accent);
-      color: #93c5fd;
-    }
-
-    .canvas-container {
-      position: relative;
-      flex: 1 1 auto;
-      width: 100%;
-      min-height: 230px;
-    }
-
-    canvas#mainChart {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      touch-action: pan-y;
+    /* Compact Implied Tree Matrix */
+    .matrix-card {
+      flex-shrink: 0;
+      padding: 10px 12px;
+      gap: 8px;
     }
 
     .matrix-wrapper {
       overflow-x: auto;
       border: 1px solid var(--border);
       border-radius: 8px;
-      max-height: 260px;
+      max-height: 175px;
     }
 
     table.matrix-table {
       width: 100%;
       border-collapse: collapse;
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 11px;
       text-align: right;
     }
 
     .matrix-table th, .matrix-table td {
-      padding: 6px 8px;
+      padding: 4px 7px;
       border-bottom: 1px solid var(--border);
-      border-right: 1px solid rgba(36, 49, 74, 0.5);
+      border-right: 1px solid rgba(37, 51, 77, 0.5);
       white-space: nowrap;
     }
 
@@ -725,13 +869,74 @@
     }
 
     .matrix-table td.highlight-node {
-      background: rgba(59, 130, 246, 0.28);
-      color: #fff;
+      background: rgba(56, 189, 248, 0.25);
+      color: #ffffff;
       font-weight: 700;
-      outline: 1px solid var(--accent);
+      outline: 1px solid var(--accent-cyan);
     }
 
-    /* ================= MOBILE BOTTOM TAB BAR ================= */
+    /* Auto-Filling Interactive Chart Card */
+    .chart-card {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      min-height: 280px;
+      padding: 11px 14px;
+      gap: 8px;
+    }
+
+    .chart-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .axis-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+
+    .axis-btn:hover {
+      border-color: var(--border-bright);
+      color: var(--text-primary);
+    }
+
+    .axis-btn.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    .canvas-container {
+      position: relative;
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 230px;
+      background: rgba(9, 13, 22, 0.45);
+      border-radius: 8px;
+      border: 1px solid rgba(37, 51, 77, 0.55);
+    }
+
+    canvas#mainChart {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: pan-y;
+    }
+
+    /* =========================================================================
+       6. MOBILE BOTTOM BAR & RESPONSIVE BREAKPOINTS
+       ========================================================================= */
     .mobile-bottom-bar {
       position: fixed;
       left: 0;
@@ -754,15 +959,14 @@
       font-size: 13px;
       font-weight: 700;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 6px;
       cursor: pointer;
     }
 
     .tab-btn.active {
-      color: #60a5fa;
+      color: var(--accent-cyan);
       position: relative;
     }
 
@@ -770,27 +974,26 @@
       content: "";
       position: absolute;
       top: 0;
-      width: 44px;
+      width: 52px;
       height: 3px;
       border-radius: 0 0 4px 4px;
-      background: var(--accent);
+      background: var(--accent-cyan);
     }
 
-    /* ================= TABLET (768px - 1199px) ================= */
     @media (min-width: 768px) {
       .mobile-bottom-bar {
         display: none;
       }
 
       .workspace {
-        grid-template-columns: minmax(340px, 44%) 1fr;
-        padding: 16px;
+        grid-template-columns: minmax(340px, 43%) 1fr;
+        padding: 14px;
         align-items: start;
       }
 
       .param-number {
         font-size: 13px;
-        width: 88px;
+        width: 84px;
       }
 
       .search-input {
@@ -798,7 +1001,6 @@
       }
     }
 
-    /* ================= DESKTOP (>= 1200px) FULL-VIEWPORT TERMINAL ================= */
     @media (min-width: 1200px) {
       html, body {
         height: 100vh;
@@ -834,40 +1036,41 @@
         flex: 1 1 auto;
         min-height: 0;
         height: calc(100vh - var(--topbar-height));
-        grid-template-columns: minmax(430px, 38%) 1fr;
-        gap: 16px;
-        padding: 16px;
+        grid-template-columns: minmax(420px, 37%) 1fr;
+        gap: 12px;
+        padding: 12px;
         overflow: hidden;
         align-items: stretch;
       }
 
-      .pane {
+      .pane-params {
         height: 100%;
         min-height: 0;
         overflow-y: auto;
         padding-right: 4px;
       }
 
-      .pane::-webkit-scrollbar,
-      .model-list::-webkit-scrollbar {
-        width: 6px;
-      }
-
-      .pane::-webkit-scrollbar-thumb,
-      .model-list::-webkit-scrollbar-thumb {
-        background: #283652;
-        border-radius: 999px;
-      }
-
       .pane-results {
+        height: 100%;
+        min-height: 0;
         display: flex;
         flex-direction: column;
-        overflow-y: auto;
+        gap: 10px;
+        overflow: hidden;
       }
 
-      .chart-card {
-        flex: 1 1 auto;
-        min-height: 320px;
+      .pane-params::-webkit-scrollbar,
+      .model-list::-webkit-scrollbar,
+      .matrix-wrapper::-webkit-scrollbar {
+        width: 5px;
+        height: 5px;
+      }
+
+      .pane-params::-webkit-scrollbar-thumb,
+      .model-list::-webkit-scrollbar-thumb,
+      .matrix-wrapper::-webkit-scrollbar-thumb {
+        background: #2b3c5c;
+        border-radius: 999px;
       }
     }
   </style>
@@ -877,29 +1080,38 @@
     <!-- Backdrop for Mobile/Tablet Drawer -->
     <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
 
-    <!-- Left Model Navigation Sidebar -->
-    <aside id="sidebar" class="sidebar" aria-label="評價模型目錄">
+    <!-- Left Accordion Category Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="8大分類選擇權評價模型庫">
       <div class="sidebar-header">
         <div class="brand">
-          <div class="brand-icon">Ω</div>
+          <div class="brand-icon">∂V</div>
           <div>
             <div class="brand-title">Quant Option Terminal</div>
-            <div class="brand-sub">46 VBA Pricing Models</div>
+            <div class="brand-sub">46 Models • 8 Categories</div>
           </div>
         </div>
         <button id="btnCloseDrawer" class="btn-close-drawer" aria-label="關閉選單">✕</button>
       </div>
-      <div class="search-box">
+
+      <div class="sidebar-tools">
         <input id="modelSearch" class="search-input" type="search" placeholder="搜尋模型名稱或 VBA 函數..." />
+        <div class="sidebar-toolbar-row">
+          <span id="modelCounter" class="model-counter">8 大分類 / 46 模型</span>
+          <div class="accordion-controls">
+            <button id="btnExpandAll" class="btn-mini" title="展開全部 8 大分類">全部展開</button>
+            <button id="btnCollapseAll" class="btn-mini" title="收合全部分類">全部收合</button>
+          </div>
+        </div>
       </div>
+
       <div id="modelList" class="model-list"></div>
     </aside>
 
-    <!-- Main Workspace -->
+    <!-- Main Analytical Workspace -->
     <div class="main-wrapper">
       <header class="topbar">
         <div class="topbar-left">
-          <button id="btnOpenDrawer" class="btn-menu" aria-label="開啟模型列表">
+          <button id="btnOpenDrawer" class="btn-menu" aria-label="開啟模型目錄">
             <span>☰</span><span>選擇模型</span>
           </button>
           <div class="current-model-pill">
@@ -908,8 +1120,9 @@
           </div>
         </div>
         <div class="topbar-right">
-          <button id="btnResimulate" class="btn-action primary" style="display:none;">↻ 重新模擬</button>
-          <button id="btnResetParams" class="btn-action">重設預設值</button>
+          <button id="btnResimulate" class="btn-action primary" style="display:none;">🎲 重新模擬</button>
+          <button id="btnCopyResult" class="btn-action">📋 複製數據</button>
+          <button id="btnResetParams" class="btn-action">↺ 重設</button>
         </div>
       </header>
 
@@ -922,46 +1135,55 @@
               <span class="fn-badge" id="cardFnName">BlackScholes()</span>
             </div>
             <p class="model-desc" id="cardModelDesc"></p>
+            <div class="preset-strip" id="presetStrip">
+              <button class="preset-btn" data-preset="itm">價內 ITM</button>
+              <button class="preset-btn" data-preset="atm">價平 ATM</button>
+              <button class="preset-btn" data-preset="otm">價外 OTM</button>
+              <button class="preset-btn" data-preset="highvol">高波動 (v=45%)</button>
+            </div>
           </div>
 
           <div class="card">
             <div class="card-header">
               <div class="card-title">模型輸入參數</div>
-              <span style="font-size:11px; color:var(--text-muted);">即時聯動計算</span>
+              <span style="font-size:11px; color:var(--accent-cyan); font-family:var(--font-mono);">REAL-TIME</span>
             </div>
             <div id="paramsContainer" class="params-grid"></div>
           </div>
         </section>
 
-        <!-- Right Pane: Pricing Output, Greeks, Charts & Matrix -->
+        <!-- Right Pane: Compact Unified Valuation + Greeks + Matrix + Full-Height Chart -->
         <section id="paneResults" class="pane pane-results mobile-hidden">
-          <div class="result-hero">
-            <div class="price-row">
-              <div>
-                <div class="price-label" id="resultTitle">理論評價價值 (Option Value)</div>
-                <div class="price-value" id="resultValue">0.0000</div>
+          <!-- Unified Compact Result & Greeks Banner -->
+          <div class="result-compact-banner">
+            <div class="result-top-split">
+              <div class="price-block">
+                <div class="price-label" id="resultTitle">理論評價價值 (Theoretical Option Value)</div>
+                <div class="price-value-row">
+                  <div class="price-value" id="resultValue">0.0000</div>
+                  <span class="status-pill" id="calcLatencyPill">0.1 ms</span>
+                </div>
               </div>
               <div class="sub-metrics" id="subMetrics"></div>
             </div>
 
-            <div id="greeksSection" style="display:none;">
-              <div style="font-size:11px; color:var(--text-muted); margin-bottom:6px; font-weight:700;">GREEKS 風險敏感度指標 (解析解)</div>
+            <div id="greeksSection" class="greeks-strip" style="display:none;">
               <div class="greeks-grid" id="greeksGrid"></div>
             </div>
           </div>
 
-          <!-- Implied Trinomial Tree Matrix Viewer -->
-          <div id="matrixCard" class="card" style="display:none;">
-            <div class="card-header">
+          <!-- Compact Implied Trinomial Tree Matrix Viewer -->
+          <div id="matrixCard" class="card matrix-card" style="display:none;">
+            <div class="card-header" style="padding-bottom:5px;">
               <div class="card-title" id="matrixTitle">隱含三元樹節點矩陣</div>
               <span class="fn-badge" id="matrixBadge">STEPn × STATEi</span>
             </div>
             <div class="matrix-wrapper" id="matrixWrapper"></div>
           </div>
 
-          <!-- Interactive Visualization Card -->
+          <!-- Auto-Filling Interactive Visualization Card -->
           <div class="card chart-card">
-            <div class="card-header">
+            <div class="card-header" style="padding-bottom:6px;">
               <div class="card-title" id="chartTitle">價格敏感度分析曲線</div>
               <div class="chart-controls" id="chartAxisControls">
                 <button class="axis-btn active" data-axis="S">標的價格 S</button>
@@ -1049,7 +1271,6 @@
       return 0;
     }
 
-    // Acklam's Inverse Standard Normal CDF (equivalent to Excel NormInv(p, 0, 1))
     function NormInv(p) {
       if (p <= 0) return -8;
       if (p >= 1) return 8;
@@ -1086,9 +1307,8 @@
     }
 
     /* ============================================================================
-       2. ALL 46 OPTION PRICING FUNCTIONS
+       2. ALL 46 OPTION PRICING FUNCTIONS FROM VBA
        ============================================================================ */
-
     function BlackScholes(CallPutFlag, S, X, T, r, v) {
       const d1 = (Math.log(S / X) + (r + (v * v) / 2) * T) / (v * Math.sqrt(T));
       const d2 = d1 - v * Math.sqrt(T);
@@ -1132,9 +1352,7 @@
 
     function GDelta(CallPutFlag, S, X, T, r, b, v) {
       const d1 = (Math.log(S / X) + (b + (v * v) / 2) * T) / (v * Math.sqrt(T));
-      return CallPutFlag === "c"
-        ? Math.exp((b - r) * T) * CND(d1)
-        : Math.exp((b - r) * T) * (CND(d1) - 1);
+      return CallPutFlag === "c" ? Math.exp((b - r) * T) * CND(d1) : Math.exp((b - r) * T) * (CND(d1) - 1);
     }
 
     function GGamma(S, X, T, r, b, v) {
@@ -1145,13 +1363,9 @@
     function GTheta(CallPutFlag, S, X, T, r, b, v) {
       const d1 = (Math.log(S / X) + (b + (v * v) / 2) * T) / (v * Math.sqrt(T));
       const d2 = d1 - v * Math.sqrt(T);
-      if (CallPutFlag === "c") {
-        return -S * Math.exp((b - r) * T) * ND(d1) * v / (2 * Math.sqrt(T)) -
-          (b - r) * S * Math.exp((b - r) * T) * CND(d1) - r * X * Math.exp(-r * T) * CND(d2);
-      } else {
-        return -S * Math.exp((b - r) * T) * ND(d1) * v / (2 * Math.sqrt(T)) +
-          (b - r) * S * Math.exp((b - r) * T) * CND(-d1) + r * X * Math.exp(-r * T) * CND(-d2);
-      }
+      return CallPutFlag === "c"
+        ? -S * Math.exp((b - r) * T) * ND(d1) * v / (2 * Math.sqrt(T)) - (b - r) * S * Math.exp((b - r) * T) * CND(d1) - r * X * Math.exp(-r * T) * CND(d2)
+        : -S * Math.exp((b - r) * T) * ND(d1) * v / (2 * Math.sqrt(T)) + (b - r) * S * Math.exp((b - r) * T) * CND(-d1) + r * X * Math.exp(-r * T) * CND(-d2);
     }
 
     function GVega(S, X, T, r, b, v) {
@@ -1162,18 +1376,13 @@
     function GRho(CallPutFlag, S, X, T, r, b, v) {
       const d1 = (Math.log(S / X) + (b + (v * v) / 2) * T) / (v * Math.sqrt(T));
       const d2 = d1 - v * Math.sqrt(T);
-      if (CallPutFlag === "c") {
-        return b !== 0 ? T * X * Math.exp(-r * T) * CND(d2) : -T * GBlackScholes(CallPutFlag, S, X, T, r, b, v);
-      } else {
-        return b !== 0 ? -T * X * Math.exp(-r * T) * CND(-d2) : -T * GBlackScholes(CallPutFlag, S, X, T, r, b, v);
-      }
+      if (CallPutFlag === "c") return b !== 0 ? T * X * Math.exp(-r * T) * CND(d2) : -T * GBlackScholes(CallPutFlag, S, X, T, r, b, v);
+      return b !== 0 ? -T * X * Math.exp(-r * T) * CND(-d2) : -T * GBlackScholes(CallPutFlag, S, X, T, r, b, v);
     }
 
     function GCarry(CallPutFlag, S, X, T, r, b, v) {
       const d1 = (Math.log(S / X) + (b + (v * v) / 2) * T) / (v * Math.sqrt(T));
-      return CallPutFlag === "c"
-        ? T * S * Math.exp((b - r) * T) * CND(d1)
-        : -T * S * Math.exp((b - r) * T) * CND(-d1);
+      return CallPutFlag === "c" ? T * S * Math.exp((b - r) * T) * CND(d1) : -T * S * Math.exp((b - r) * T) * CND(-d1);
     }
 
     function French(CallPutFlag, S, X, T, t1, r, b, v) {
@@ -1190,8 +1399,7 @@
       let Sum = 0;
       for (let i = 0; i <= 10; i++) {
         const vi = Math.sqrt(Z * Z + delta * delta * (i / T));
-        Sum += Math.exp(-lambda * T) * Math.pow(lambda * T, i) / Fact(i) *
-          GBlackScholes(CallPutFlag, S, X, T, r, r, vi);
+        Sum += Math.exp(-lambda * T) * Math.pow(lambda * T, i) / Fact(i) * GBlackScholes(CallPutFlag, S, X, T, r, r, vi);
       }
       return Sum;
     }
@@ -1228,12 +1436,9 @@
     }
 
     function RollGeskeWhaley(S, X, t1, T2, r, d, v) {
-      const infinity = 100000000;
-      const epsilon = 0.00001;
+      const infinity = 100000000, epsilon = 0.00001;
       const Sx = S - d * Math.exp(-r * t1);
-      if (d <= X * (1 - Math.exp(-r * (T2 - t1)))) {
-        return BlackScholes("c", Sx, X, T2, r, v);
-      }
+      if (d <= X * (1 - Math.exp(-r * (T2 - t1)))) return BlackScholes("c", Sx, X, T2, r, v);
       let ci = BlackScholes("c", S, X, T2 - t1, r, v);
       let HighS = S;
       while ((ci - HighS - d + X) > 0 && HighS < infinity) {
@@ -1242,10 +1447,8 @@
       }
       if (HighS > infinity) return BlackScholes("c", Sx, X, T2, r, v);
 
-      let LowS = 0;
-      let I = HighS * 0.5;
+      let LowS = 0, I = HighS * 0.5, iter = 0;
       ci = BlackScholes("c", I, X, T2 - t1, r, v);
-      let iter = 0;
       while (Math.abs(ci - I - d + X) > epsilon && HighS - LowS > epsilon && iter++ < 200) {
         if ((ci - I - d + X) < 0) HighS = I;
         else LowS = I;
@@ -1261,8 +1464,7 @@
     }
 
     function Kc(X, T, r, b, v) {
-      const n = 2 * b / (v * v);
-      const m = 2 * r / (v * v);
+      const n = 2 * b / (v * v), m = 2 * r / (v * v);
       const q2u = (-(n - 1) + Math.sqrt((n - 1) * (n - 1) + 4 * m)) / 2;
       const Su = X / (1 - 1 / q2u);
       const h2 = -(b * T + 2 * v * Math.sqrt(T)) * X / (Su - X);
@@ -1273,9 +1475,8 @@
       let LHS = Si - X;
       let RHS = GBlackScholes("c", Si, X, T, r, b, v) + (1 - Math.exp((b - r) * T) * CND(d1)) * Si / Q2;
       let bi = Math.exp((b - r) * T) * CND(d1) * (1 - 1 / Q2) + (1 - Math.exp((b - r) * T) * CND(d1) / (v * Math.sqrt(T))) / Q2;
-      const E = 0.000001;
       let iter = 0;
-      while (Math.abs(LHS - RHS) / X > E && iter++ < 100) {
+      while (Math.abs(LHS - RHS) / X > 0.000001 && iter++ < 100) {
         Si = (X + RHS - bi * Si) / (1 - bi);
         d1 = (Math.log(Si / X) + (b + (v * v) / 2) * T) / (v * Math.sqrt(T));
         LHS = Si - X;
@@ -1286,8 +1487,7 @@
     }
 
     function Kp(X, T, r, b, v) {
-      const n = 2 * b / (v * v);
-      const m = 2 * r / (v * v);
+      const n = 2 * b / (v * v), m = 2 * r / (v * v);
       const q1u = (-(n - 1) - Math.sqrt((n - 1) * (n - 1) + 4 * m)) / 2;
       const Su = X / (1 - 1 / q1u);
       const h1 = (b * T - 2 * v * Math.sqrt(T)) * X / (X - Su);
@@ -1298,9 +1498,8 @@
       let LHS = X - Si;
       let RHS = GBlackScholes("p", Si, X, T, r, b, v) - (1 - Math.exp((b - r) * T) * CND(-d1)) * Si / Q1;
       let bi = -Math.exp((b - r) * T) * CND(-d1) * (1 - 1 / Q1) - (1 + Math.exp((b - r) * T) * ND(-d1) / (v * Math.sqrt(T))) / Q1;
-      const E = 0.000001;
       let iter = 0;
-      while (Math.abs(LHS - RHS) / X > E && iter++ < 100) {
+      while (Math.abs(LHS - RHS) / X > 0.000001 && iter++ < 100) {
         Si = (X - RHS + bi * Si) / (1 + bi);
         d1 = (Math.log(Si / X) + (b + (v * v) / 2) * T) / (v * Math.sqrt(T));
         LHS = X - Si;
@@ -1313,17 +1512,13 @@
     function BAWAmericanApprox(CallPutFlag, S, X, T, r, b, v) {
       if (CallPutFlag === "c") {
         if (b >= r) return GBlackScholes("c", S, X, T, r, b, v);
-        const Sk = Kc(X, T, r, b, v);
-        const n = 2 * b / (v * v);
-        const K = 2 * r / (v * v * (1 - Math.exp(-r * T)));
+        const Sk = Kc(X, T, r, b, v), n = 2 * b / (v * v), K = 2 * r / (v * v * (1 - Math.exp(-r * T)));
         const d1 = (Math.log(Sk / X) + (b + (v * v) / 2) * T) / (v * Math.sqrt(T));
         const Q2 = (-(n - 1) + Math.sqrt((n - 1) * (n - 1) + 4 * K)) / 2;
         const a2 = (Sk / Q2) * (1 - Math.exp((b - r) * T) * CND(d1));
         return S < Sk ? GBlackScholes("c", S, X, T, r, b, v) + a2 * Math.pow(S / Sk, Q2) : S - X;
       } else {
-        const Sk = Kp(X, T, r, b, v);
-        const n = 2 * b / (v * v);
-        const K = 2 * r / (v * v * (1 - Math.exp(-r * T)));
+        const Sk = Kp(X, T, r, b, v), n = 2 * b / (v * v), K = 2 * r / (v * v * (1 - Math.exp(-r * T)));
         const d1 = (Math.log(Sk / X) + (b + (v * v) / 2) * T) / (v * Math.sqrt(T));
         const Q1 = (-(n - 1) - Math.sqrt((n - 1) * (n - 1) + 4 * K)) / 2;
         const a1 = -(Sk / Q1) * (1 - Math.exp((b - r) * T) * CND(-d1));
@@ -1353,9 +1548,7 @@
     }
 
     function BSAmericanApprox(CallPutFlag, S, X, T, r, b, v) {
-      return CallPutFlag === "c"
-        ? BSAmericanCallApprox(S, X, T, r, b, v)
-        : BSAmericanCallApprox(X, S, T, r - b, -b, v);
+      return CallPutFlag === "c" ? BSAmericanCallApprox(S, X, T, r, b, v) : BSAmericanCallApprox(X, S, T, r - b, -b, v);
     }
 
     function Executive(CallPutFlag, S, X, T, r, b, v, lambda) {
@@ -1385,14 +1578,9 @@
     }
 
     function CriticalValueChooser(S, Xc, Xp, T, Tc, Tp, r, b, v) {
-      let Sv = S;
-      let ci = GBlackScholes("c", Sv, Xc, Tc - T, r, b, v);
-      let Pi = GBlackScholes("p", Sv, Xp, Tp - T, r, b, v);
-      let dc = GDelta("c", Sv, Xc, Tc - T, r, b, v);
-      let dp = GDelta("p", Sv, Xp, Tp - T, r, b, v);
-      let yi = ci - Pi;
-      let di = dc - dp;
-      let iter = 0;
+      let Sv = S, ci = GBlackScholes("c", Sv, Xc, Tc - T, r, b, v), Pi = GBlackScholes("p", Sv, Xp, Tp - T, r, b, v);
+      let dc = GDelta("c", Sv, Xc, Tc - T, r, b, v), dp = GDelta("p", Sv, Xp, Tp - T, r, b, v);
+      let yi = ci - Pi, di = dc - dp, iter = 0;
       while (Math.abs(yi) > 0.001 && iter++ < 100) {
         Sv = Sv - yi / di;
         ci = GBlackScholes("c", Sv, Xc, Tc - T, r, b, v);
@@ -1407,23 +1595,16 @@
 
     function ComplexChooser(S, Xc, Xp, T, Tc, Tp, r, b, v) {
       const I = CriticalValueChooser(S, Xc, Xp, T, Tc, Tp, r, b, v);
-      const d1 = (Math.log(S / I) + (b + (v * v) / 2) * T) / (v * Math.sqrt(T));
-      const d2 = d1 - v * Math.sqrt(T);
+      const d1 = (Math.log(S / I) + (b + (v * v) / 2) * T) / (v * Math.sqrt(T)), d2 = d1 - v * Math.sqrt(T);
       const y1 = (Math.log(S / Xc) + (b + (v * v) / 2) * Tc) / (v * Math.sqrt(Tc));
       const y2 = (Math.log(S / Xp) + (b + (v * v) / 2) * Tp) / (v * Math.sqrt(Tp));
-      const rho1 = Math.sqrt(T / Tc);
-      const rho2 = Math.sqrt(T / Tp);
-      return S * Math.exp((b - r) * Tc) * CBND(d1, y1, rho1) -
-        Xc * Math.exp(-r * Tc) * CBND(d2, y1 - v * Math.sqrt(Tc), rho1) -
-        S * Math.exp((b - r) * Tp) * CBND(-d1, -y2, rho2) +
-        Xp * Math.exp(-r * Tp) * CBND(-d2, -y2 + v * Math.sqrt(Tp), rho2);
+      const rho1 = Math.sqrt(T / Tc), rho2 = Math.sqrt(T / Tp);
+      return S * Math.exp((b - r) * Tc) * CBND(d1, y1, rho1) - Xc * Math.exp(-r * Tc) * CBND(d2, y1 - v * Math.sqrt(Tc), rho1) -
+        S * Math.exp((b - r) * Tp) * CBND(-d1, -y2, rho2) + Xp * Math.exp(-r * Tp) * CBND(-d2, -y2 + v * Math.sqrt(Tp), rho2);
     }
 
     function CriticalValueOptionsOnOptions(CallPutFlag, X1, X2, T, r, b, v) {
-      let Si = X1;
-      let ci = GBlackScholes(CallPutFlag, Si, X1, T, r, b, v);
-      let di = GDelta(CallPutFlag, Si, X1, T, r, b, v);
-      let iter = 0;
+      let Si = X1, ci = GBlackScholes(CallPutFlag, Si, X1, T, r, b, v), di = GDelta(CallPutFlag, Si, X1, T, r, b, v), iter = 0;
       while (Math.abs(ci - X2) > 0.000001 && iter++ < 100) {
         Si = Math.max(1e-6, Si - (ci - X2) / di);
         ci = GBlackScholes(CallPutFlag, Si, X1, T, r, b, v);
@@ -1436,20 +1617,13 @@
       const CallPutFlag = (TypeFlag === "cc" || TypeFlag === "pc") ? "c" : "p";
       const I = CriticalValueOptionsOnOptions(CallPutFlag, X1, X2, T2 - t1, r, b, v);
       const rho = Math.sqrt(t1 / T2);
-      const y1 = (Math.log(S / I) + (b + (v * v) / 2) * t1) / (v * Math.sqrt(t1));
-      const y2 = y1 - v * Math.sqrt(t1);
-      const z1 = (Math.log(S / X1) + (b + (v * v) / 2) * T2) / (v * Math.sqrt(T2));
-      const z2 = z1 - v * Math.sqrt(T2);
+      const y1 = (Math.log(S / I) + (b + (v * v) / 2) * t1) / (v * Math.sqrt(t1)), y2 = y1 - v * Math.sqrt(t1);
+      const z1 = (Math.log(S / X1) + (b + (v * v) / 2) * T2) / (v * Math.sqrt(T2)), z2 = z1 - v * Math.sqrt(T2);
 
-      if (TypeFlag === "cc") {
-        return S * Math.exp((b - r) * T2) * CBND(z1, y1, rho) - X1 * Math.exp(-r * T2) * CBND(z2, y2, rho) - X2 * Math.exp(-r * t1) * CND(y2);
-      } else if (TypeFlag === "pc") {
-        return X1 * Math.exp(-r * T2) * CBND(z2, -y2, -rho) - S * Math.exp((b - r) * T2) * CBND(z1, -y1, -rho) + X2 * Math.exp(-r * t1) * CND(-y2);
-      } else if (TypeFlag === "cp") {
-        return X1 * Math.exp(-r * T2) * CBND(-z2, -y2, rho) - S * Math.exp((b - r) * T2) * CBND(-z1, -y1, rho) - X2 * Math.exp(-r * t1) * CND(-y2);
-      } else {
-        return S * Math.exp((b - r) * T2) * CBND(-z1, y1, -rho) - X1 * Math.exp(-r * T2) * CBND(-z2, y2, -rho) + Math.exp(-r * t1) * X2 * CND(y2);
-      }
+      if (TypeFlag === "cc") return S * Math.exp((b - r) * T2) * CBND(z1, y1, rho) - X1 * Math.exp(-r * T2) * CBND(z2, y2, rho) - X2 * Math.exp(-r * t1) * CND(y2);
+      if (TypeFlag === "pc") return X1 * Math.exp(-r * T2) * CBND(z2, -y2, -rho) - S * Math.exp((b - r) * T2) * CBND(z1, -y1, -rho) + X2 * Math.exp(-r * t1) * CND(-y2);
+      if (TypeFlag === "cp") return X1 * Math.exp(-r * T2) * CBND(-z2, -y2, rho) - S * Math.exp((b - r) * T2) * CBND(-z1, -y1, rho) - X2 * Math.exp(-r * t1) * CND(-y2);
+      return S * Math.exp((b - r) * T2) * CBND(-z1, y1, -rho) - X1 * Math.exp(-r * T2) * CBND(-z2, y2, -rho) + Math.exp(-r * t1) * X2 * CND(y2);
     }
 
     function ExtendibleWriter(CallPutFlag, S, X1, X2, t1, T2, r, b, v) {
@@ -1471,12 +1645,9 @@
       const y1 = (Math.log(S1 / X1) + (b1 - (v1 * v1) / 2) * T) / (v1 * Math.sqrt(T));
       const y2 = (Math.log(S2 / X2) + (b2 - (v2 * v2) / 2) * T) / (v2 * Math.sqrt(T));
       if (CallPutFlag === "c") {
-        return S2 * Math.exp((b2 - r) * T) * CBND(y2 + v2 * Math.sqrt(T), y1 + rho * v2 * Math.sqrt(T), rho) -
-          X2 * Math.exp(-r * T) * CBND(y2, y1, rho);
-      } else {
-        return X2 * Math.exp(-r * T) * CBND(-y2, -y1, rho) -
-          S2 * Math.exp((b2 - r) * T) * CBND(-y2 - v2 * Math.sqrt(T), -y1 - rho * v2 * Math.sqrt(T), rho);
+        return S2 * Math.exp((b2 - r) * T) * CBND(y2 + v2 * Math.sqrt(T), y1 + rho * v2 * Math.sqrt(T), rho) - X2 * Math.exp(-r * T) * CBND(y2, y1, rho);
       }
+      return X2 * Math.exp(-r * T) * CBND(-y2, -y1, rho) - S2 * Math.exp((b2 - r) * T) * CBND(-y2 - v2 * Math.sqrt(T), -y1 - rho * v2 * Math.sqrt(T), rho);
     }
 
     function EuropeanExchangeOption(S1, S2, Q1, Q2, T, r, b1, b2, v1, v2, rho) {
@@ -1492,13 +1663,8 @@
     }
 
     function CriticalPart2(id, I, t1, T2, v) {
-      if (id === 1) {
-        const z1 = (Math.log(I) + (v * v / 2) * (T2 - t1)) / (v * Math.sqrt(T2 - t1));
-        return CND(z1);
-      } else {
-        const z2 = (-Math.log(I) - (v * v / 2) * (T2 - t1)) / (v * Math.sqrt(T2 - t1));
-        return -CND(z2);
-      }
+      if (id === 1) return CND((Math.log(I) + (v * v / 2) * (T2 - t1)) / (v * Math.sqrt(T2 - t1)));
+      return -CND((-Math.log(I) - (v * v / 2) * (T2 - t1)) / (v * Math.sqrt(T2 - t1)));
     }
 
     function CriticalPart3(id, I, t1, T2, v) {
@@ -1506,18 +1672,14 @@
         const z1 = (Math.log(I) + (v * v / 2) * (T2 - t1)) / (v * Math.sqrt(T2 - t1));
         const z2 = (Math.log(I) - (v * v / 2) * (T2 - t1)) / (v * Math.sqrt(T2 - t1));
         return I * CND(z1) - CND(z2);
-      } else {
-        const z1 = (-Math.log(I) + (v * v / 2) * (T2 - t1)) / (v * Math.sqrt(T2 - t1));
-        const z2 = (-Math.log(I) - (v * v / 2) * (T2 - t1)) / (v * Math.sqrt(T2 - t1));
-        return CND(z1) - I * CND(z2);
       }
+      const z1 = (-Math.log(I) + (v * v / 2) * (T2 - t1)) / (v * Math.sqrt(T2 - t1));
+      const z2 = (-Math.log(I) - (v * v / 2) * (T2 - t1)) / (v * Math.sqrt(T2 - t1));
+      return CND(z1) - I * CND(z2);
     }
 
     function CriticalPrice(id, I1, t1, T2, v, q) {
-      let Ii = I1;
-      let yi = CriticalPart3(id, Ii, t1, T2, v);
-      let di = CriticalPart2(id, Ii, t1, T2, v);
-      let iter = 0;
+      let Ii = I1, yi = CriticalPart3(id, Ii, t1, T2, v), di = CriticalPart2(id, Ii, t1, T2, v), iter = 0;
       while (Math.abs(yi - q) > 0.00001 && iter++ < 100) {
         Ii = Math.max(1e-6, Ii - (yi - q) / di);
         yi = CriticalPart3(id, Ii, t1, T2, v);
@@ -1532,55 +1694,38 @@
       const id = (TypeFlag === 1 || TypeFlag === 2) ? 1 : 2;
       const I = CriticalPrice(id, I1, t1, T2, v, q);
 
-      const d1 = (Math.log(S1 / (I * S2)) + (b1 - b2 + (v * v) / 2) * t1) / (v * Math.sqrt(t1));
-      const d2 = d1 - v * Math.sqrt(t1);
-      const d3 = (Math.log((I * S2) / S1) + (b2 - b1 + (v * v) / 2) * t1) / (v * Math.sqrt(t1));
-      const d4 = d3 - v * Math.sqrt(t1);
-      const y1 = (Math.log(S1 / S2) + (b1 - b2 + (v * v) / 2) * T2) / (v * Math.sqrt(T2));
-      const y2 = y1 - v * Math.sqrt(T2);
-      const y3 = (Math.log(S2 / S1) + (b2 - b1 + (v * v) / 2) * T2) / (v * Math.sqrt(T2));
-      const y4 = y3 - v * Math.sqrt(T2);
+      const d1 = (Math.log(S1 / (I * S2)) + (b1 - b2 + (v * v) / 2) * t1) / (v * Math.sqrt(t1)), d2 = d1 - v * Math.sqrt(t1);
+      const d3 = (Math.log((I * S2) / S1) + (b2 - b1 + (v * v) / 2) * t1) / (v * Math.sqrt(t1)), d4 = d3 - v * Math.sqrt(t1);
+      const y1 = (Math.log(S1 / S2) + (b1 - b2 + (v * v) / 2) * T2) / (v * Math.sqrt(T2)), y2 = y1 - v * Math.sqrt(T2);
+      const y3 = (Math.log(S2 / S1) + (b2 - b1 + (v * v) / 2) * T2) / (v * Math.sqrt(T2)), y4 = y3 - v * Math.sqrt(T2);
 
-      if (TypeFlag === 1) {
-        return -S2 * Math.exp((b2 - r) * T2) * CBND(d2, y2, Math.sqrt(t1 / T2)) +
-          S1 * Math.exp((b1 - r) * T2) * CBND(d1, y1, Math.sqrt(t1 / T2)) - q * S2 * Math.exp((b2 - r) * t1) * CND(d2);
-      } else if (TypeFlag === 2) {
-        return S2 * Math.exp((b2 - r) * T2) * CBND(d3, y2, -Math.sqrt(t1 / T2)) -
-          S1 * Math.exp((b1 - r) * T2) * CBND(d4, y1, -Math.sqrt(t1 / T2)) + q * S2 * Math.exp((b2 - r) * t1) * CND(d3);
-      } else if (TypeFlag === 3) {
-        return S2 * Math.exp((b2 - r) * T2) * CBND(d3, y3, Math.sqrt(t1 / T2)) -
-          S1 * Math.exp((b1 - r) * T2) * CBND(d4, y4, Math.sqrt(t1 / T2)) - q * S2 * Math.exp((b2 - r) * t1) * CND(d3);
-      } else {
-        return -S2 * Math.exp((b2 - r) * T2) * CBND(d2, y3, -Math.sqrt(t1 / T2)) +
-          S1 * Math.exp((b1 - r) * T2) * CBND(d1, y4, -Math.sqrt(t1 / T2)) + q * S2 * Math.exp((b2 - r) * t1) * CND(d2);
-      }
+      if (TypeFlag === 1) return -S2 * Math.exp((b2 - r) * T2) * CBND(d2, y2, Math.sqrt(t1 / T2)) + S1 * Math.exp((b1 - r) * T2) * CBND(d1, y1, Math.sqrt(t1 / T2)) - q * S2 * Math.exp((b2 - r) * t1) * CND(d2);
+      if (TypeFlag === 2) return S2 * Math.exp((b2 - r) * T2) * CBND(d3, y2, -Math.sqrt(t1 / T2)) - S1 * Math.exp((b1 - r) * T2) * CBND(d4, y1, -Math.sqrt(t1 / T2)) + q * S2 * Math.exp((b2 - r) * t1) * CND(d3);
+      if (TypeFlag === 3) return S2 * Math.exp((b2 - r) * T2) * CBND(d3, y3, Math.sqrt(t1 / T2)) - S1 * Math.exp((b1 - r) * T2) * CBND(d4, y4, Math.sqrt(t1 / T2)) - q * S2 * Math.exp((b2 - r) * t1) * CND(d3);
+      return -S2 * Math.exp((b2 - r) * T2) * CBND(d2, y3, -Math.sqrt(t1 / T2)) + S1 * Math.exp((b1 - r) * T2) * CBND(d1, y4, -Math.sqrt(t1 / T2)) + q * S2 * Math.exp((b2 - r) * t1) * CND(d2);
     }
 
     function OptionsOnTheMaxMin(TypeFlag, S1, S2, X, T, r, b1, b2, v1, v2, rho) {
       const v = Math.sqrt(v1 * v1 + v2 * v2 - 2 * rho * v1 * v2);
-      const rho1 = (v1 - rho * v2) / v;
-      const rho2 = (v2 - rho * v1) / v;
+      const rho1 = (v1 - rho * v2) / v, rho2 = (v2 - rho * v1) / v;
       const d = (Math.log(S1 / S2) + (b1 - b2 + (v * v) / 2) * T) / (v * Math.sqrt(T));
       const y1 = (Math.log(S1 / X) + (b1 + (v1 * v1) / 2) * T) / (v1 * Math.sqrt(T));
       const y2 = (Math.log(S2 / X) + (b2 + (v2 * v2) / 2) * T) / (v2 * Math.sqrt(T));
 
       if (TypeFlag === "cmin") {
-        return S1 * Math.exp((b1 - r) * T) * CBND(y1, -d, -rho1) +
-          S2 * Math.exp((b2 - r) * T) * CBND(y2, d - v * Math.sqrt(T), -rho2) -
+        return S1 * Math.exp((b1 - r) * T) * CBND(y1, -d, -rho1) + S2 * Math.exp((b2 - r) * T) * CBND(y2, d - v * Math.sqrt(T), -rho2) -
           X * Math.exp(-r * T) * CBND(y1 - v1 * Math.sqrt(T), y2 - v2 * Math.sqrt(T), rho);
       } else if (TypeFlag === "cmax") {
-        return S1 * Math.exp((b1 - r) * T) * CBND(y1, d, rho1) +
-          S2 * Math.exp((b2 - r) * T) * CBND(y2, -d + v * Math.sqrt(T), rho2) -
+        return S1 * Math.exp((b1 - r) * T) * CBND(y1, d, rho1) + S2 * Math.exp((b2 - r) * T) * CBND(y2, -d + v * Math.sqrt(T), rho2) -
           X * Math.exp(-r * T) * (1 - CBND(-y1 + v1 * Math.sqrt(T), -y2 + v2 * Math.sqrt(T), rho));
       } else if (TypeFlag === "pmin") {
         return X * Math.exp(-r * T) - S1 * Math.exp((b1 - r) * T) +
           EuropeanExchangeOption(S1, S2, 1, 1, T, r, b1, b2, v1, v2, rho) +
           OptionsOnTheMaxMin("cmin", S1, S2, X, T, r, b1, b2, v1, v2, rho);
-      } else {
-        return X * Math.exp(-r * T) - S2 * Math.exp((b2 - r) * T) -
-          EuropeanExchangeOption(S1, S2, 1, 1, T, r, b1, b2, v1, v2, rho) +
-          OptionsOnTheMaxMin("cmax", S1, S2, X, T, r, b1, b2, v1, v2, rho);
       }
+      return X * Math.exp(-r * T) - S2 * Math.exp((b2 - r) * T) -
+        EuropeanExchangeOption(S1, S2, 1, 1, T, r, b1, b2, v1, v2, rho) +
+        OptionsOnTheMaxMin("cmax", S1, S2, X, T, r, b1, b2, v1, v2, rho);
     }
 
     function SpreadApproximation(CallPutFlag, f1, f2, X, T, r, v1, v2, rho) {
@@ -1591,24 +1736,19 @@
 
     function FloatingStrikeLookback(CallPutFlag, S, SMin, SMax, T, r, b, v) {
       const m = CallPutFlag === "c" ? SMin : SMax;
-      const a1 = (Math.log(S / m) + (b + (v * v) / 2) * T) / (v * Math.sqrt(T));
-      const a2 = a1 - v * Math.sqrt(T);
+      const a1 = (Math.log(S / m) + (b + (v * v) / 2) * T) / (v * Math.sqrt(T)), a2 = a1 - v * Math.sqrt(T);
       if (CallPutFlag === "c") {
         return S * Math.exp((b - r) * T) * CND(a1) - m * Math.exp(-r * T) * CND(a2) +
           Math.exp(-r * T) * (v * v / (2 * b)) * S * (Math.pow(S / m, -2 * b / (v * v)) * CND(-a1 + 2 * b / v * Math.sqrt(T)) - Math.exp(b * T) * CND(-a1));
-      } else {
-        return m * Math.exp(-r * T) * CND(-a2) - S * Math.exp((b - r) * T) * CND(-a1) +
-          Math.exp(-r * T) * (v * v / (2 * b)) * S * (-Math.pow(S / m, -2 * b / (v * v)) * CND(a1 - 2 * b / v * Math.sqrt(T)) + Math.exp(b * T) * CND(a1));
       }
+      return m * Math.exp(-r * T) * CND(-a2) - S * Math.exp((b - r) * T) * CND(-a1) +
+        Math.exp(-r * T) * (v * v / (2 * b)) * S * (-Math.pow(S / m, -2 * b / (v * v)) * CND(a1 - 2 * b / v * Math.sqrt(T)) + Math.exp(b * T) * CND(a1));
     }
 
     function FixedStrikeLookback(CallPutFlag, S, SMin, SMax, X, T, r, b, v) {
       const m = CallPutFlag === "c" ? SMax : SMin;
-      const d1 = (Math.log(S / X) + (b + (v * v) / 2) * T) / (v * Math.sqrt(T));
-      const d2 = d1 - v * Math.sqrt(T);
-      const e1 = (Math.log(S / m) + (b + (v * v) / 2) * T) / (v * Math.sqrt(T));
-      const e2 = e1 - v * Math.sqrt(T);
-
+      const d1 = (Math.log(S / X) + (b + (v * v) / 2) * T) / (v * Math.sqrt(T)), d2 = d1 - v * Math.sqrt(T);
+      const e1 = (Math.log(S / m) + (b + (v * v) / 2) * T) / (v * Math.sqrt(T)), e2 = e1 - v * Math.sqrt(T);
       if (CallPutFlag === "c" && X > m) {
         return S * Math.exp((b - r) * T) * CND(d1) - X * Math.exp(-r * T) * CND(d2) +
           S * Math.exp(-r * T) * (v * v / (2 * b)) * (-Math.pow(S / X, -2 * b / (v * v)) * CND(d1 - 2 * b / v * Math.sqrt(T)) + Math.exp(b * T) * CND(d1));
@@ -1618,22 +1758,17 @@
       } else if (CallPutFlag === "p" && X < m) {
         return -S * Math.exp((b - r) * T) * CND(-d1) + X * Math.exp(-r * T) * CND(-d1 + v * Math.sqrt(T)) +
           S * Math.exp(-r * T) * (v * v / (2 * b)) * (Math.pow(S / X, -2 * b / (v * v)) * CND(-d1 + 2 * b / v * Math.sqrt(T)) - Math.exp(b * T) * CND(-d1));
-      } else {
-        return Math.exp(-r * T) * (X - m) - S * Math.exp((b - r) * T) * CND(-e1) + Math.exp(-r * T) * m * CND(-e1 + v * Math.sqrt(T)) +
-          Math.exp(-r * T) * (v * v / (2 * b)) * S * (Math.pow(S / m, -2 * b / (v * v)) * CND(-e1 + 2 * b / v * Math.sqrt(T)) - Math.exp(b * T) * CND(-e1));
       }
+      return Math.exp(-r * T) * (X - m) - S * Math.exp((b - r) * T) * CND(-e1) + Math.exp(-r * T) * m * CND(-e1 + v * Math.sqrt(T)) +
+        Math.exp(-r * T) * (v * v / (2 * b)) * S * (Math.pow(S / m, -2 * b / (v * v)) * CND(-e1 + 2 * b / v * Math.sqrt(T)) - Math.exp(b * T) * CND(-e1));
     }
 
     function PartialFloatLB(CallPutFlag, S, SMin, SMax, t1, T2, r, b, v, lambda) {
       const m = CallPutFlag === "c" ? SMin : SMax;
-      const d1 = (Math.log(S / m) + (b + (v * v) / 2) * T2) / (v * Math.sqrt(T2));
-      const d2 = d1 - v * Math.sqrt(T2);
-      const e1 = ((b + (v * v) / 2) * (T2 - t1)) / (v * Math.sqrt(T2 - t1));
-      const e2 = e1 - v * Math.sqrt(T2 - t1);
-      const f1 = (Math.log(S / m) + (b + (v * v) / 2) * t1) / (v * Math.sqrt(t1));
-      const f2 = f1 - v * Math.sqrt(t1);
-      const g1 = Math.log(lambda) / (v * Math.sqrt(T2));
-      const g2 = Math.log(lambda) / (v * Math.sqrt(T2 - t1));
+      const d1 = (Math.log(S / m) + (b + (v * v) / 2) * T2) / (v * Math.sqrt(T2)), d2 = d1 - v * Math.sqrt(T2);
+      const e1 = ((b + (v * v) / 2) * (T2 - t1)) / (v * Math.sqrt(T2 - t1)), e2 = e1 - v * Math.sqrt(T2 - t1);
+      const f1 = (Math.log(S / m) + (b + (v * v) / 2) * t1) / (v * Math.sqrt(t1)), f2 = f1 - v * Math.sqrt(t1);
+      const g1 = Math.log(lambda) / (v * Math.sqrt(T2)), g2 = Math.log(lambda) / (v * Math.sqrt(T2 - t1));
 
       if (CallPutFlag === "c") {
         const part1 = S * Math.exp((b - r) * T2) * CND(d1 - g1) - lambda * m * Math.exp(-r * T2) * CND(d2 - g1);
@@ -1644,45 +1779,38 @@
         const part3 = Math.exp(-r * T2) * lambda * m * CBND(-f2, d2 - g1, -Math.sqrt(t1 / T2)) -
           Math.exp(-b * (T2 - t1)) * Math.exp((b - r) * T2) * (1 + (v * v) / (2 * b)) * lambda * S * CND(e2 - g2) * CND(-f1);
         return part1 + part2 + part3;
-      } else {
-        const part1 = lambda * m * Math.exp(-r * T2) * CND(-d2 + g1) - S * Math.exp((b - r) * T2) * CND(-d1 + g1);
-        const part2 = -Math.exp(-r * T2) * (v * v / (2 * b)) * lambda * S * (
-          Math.pow(S / m, -2 * b / (v * v)) * CBND(f1 - 2 * b * Math.sqrt(t1) / v, d1 - 2 * b * Math.sqrt(T2) / v + g1, Math.sqrt(t1 / T2)) -
-          Math.exp(b * T2) * Math.pow(lambda, 2 * b / (v * v)) * CBND(d1 + g1, -e1 - g2, -Math.sqrt(1 - t1 / T2))
-        ) - S * Math.exp((b - r) * T2) * CBND(d1 - g1, -e1 + g2, -Math.sqrt(1 - t1 / T2));
-        const part3 = -Math.exp(-r * T2) * lambda * m * CBND(f2, -d2 + g1, -Math.sqrt(t1 / T2)) +
-          Math.exp(-b * (T2 - t1)) * Math.exp((b - r) * T2) * (1 + (v * v) / (2 * b)) * lambda * S * CND(-e2 + g2) * CND(f1);
-        return part1 + part2 + part3;
       }
+      const part1 = lambda * m * Math.exp(-r * T2) * CND(-d2 + g1) - S * Math.exp((b - r) * T2) * CND(-d1 + g1);
+      const part2 = -Math.exp(-r * T2) * (v * v / (2 * b)) * lambda * S * (
+        Math.pow(S / m, -2 * b / (v * v)) * CBND(f1 - 2 * b * Math.sqrt(t1) / v, d1 - 2 * b * Math.sqrt(T2) / v + g1, Math.sqrt(t1 / T2)) -
+        Math.exp(b * T2) * Math.pow(lambda, 2 * b / (v * v)) * CBND(d1 + g1, -e1 - g2, -Math.sqrt(1 - t1 / T2))
+      ) - S * Math.exp((b - r) * T2) * CBND(d1 - g1, -e1 + g2, -Math.sqrt(1 - t1 / T2));
+      const part3 = -Math.exp(-r * T2) * lambda * m * CBND(f2, -d2 + g1, -Math.sqrt(t1 / T2)) +
+        Math.exp(-b * (T2 - t1)) * Math.exp((b - r) * T2) * (1 + (v * v) / (2 * b)) * lambda * S * CND(-e2 + g2) * CND(f1);
+      return part1 + part2 + part3;
     }
 
     function PartialFixedLB(CallPutFlag, S, X, t1, T2, r, b, v) {
-      const d1 = (Math.log(S / X) + (b + (v * v) / 2) * T2) / (v * Math.sqrt(T2));
-      const d2 = d1 - v * Math.sqrt(T2);
-      const e1 = ((b + (v * v) / 2) * (T2 - t1)) / (v * Math.sqrt(T2 - t1));
-      const e2 = e1 - v * Math.sqrt(T2 - t1);
-      const f1 = (Math.log(S / X) + (b + (v * v) / 2) * t1) / (v * Math.sqrt(t1));
-      const f2 = f1 - v * Math.sqrt(t1);
+      const d1 = (Math.log(S / X) + (b + (v * v) / 2) * T2) / (v * Math.sqrt(T2)), d2 = d1 - v * Math.sqrt(T2);
+      const e1 = ((b + (v * v) / 2) * (T2 - t1)) / (v * Math.sqrt(T2 - t1)), e2 = e1 - v * Math.sqrt(T2 - t1);
+      const f1 = (Math.log(S / X) + (b + (v * v) / 2) * t1) / (v * Math.sqrt(t1)), f2 = f1 - v * Math.sqrt(t1);
       if (CallPutFlag === "c") {
         return S * Math.exp((b - r) * T2) * CND(d1) - Math.exp(-r * T2) * X * CND(d2) +
           S * Math.exp(-r * T2) * (v * v / (2 * b)) * (-Math.pow(S / X, -2 * b / (v * v)) * CBND(d1 - 2 * b * Math.sqrt(T2) / v, -f1 + 2 * b * Math.sqrt(t1) / v, -Math.sqrt(t1 / T2)) + Math.exp(b * T2) * CBND(e1, d1, Math.sqrt(1 - t1 / T2))) -
           S * Math.exp((b - r) * T2) * CBND(-e1, d1, -Math.sqrt(1 - t1 / T2)) - X * Math.exp(-r * T2) * CBND(f2, -d2, -Math.sqrt(t1 / T2)) +
           Math.exp(-b * (T2 - t1)) * (1 - (v * v) / (2 * b)) * S * Math.exp((b - r) * T2) * CND(f1) * CND(-e2);
-      } else {
-        return X * Math.exp(-r * T2) * CND(-d2) - S * Math.exp((b - r) * T2) * CND(-d1) +
-          S * Math.exp(-r * T2) * (v * v / (2 * b)) * (Math.pow(S / X, -2 * b / (v * v)) * CBND(-d1 + 2 * b * Math.sqrt(T2) / v, f1 - 2 * b * Math.sqrt(t1) / v, -Math.sqrt(t1 / T2)) - Math.exp(b * T2) * CBND(-e1, -d1, Math.sqrt(1 - t1 / T2))) +
-          S * Math.exp((b - r) * T2) * CBND(e1, -d1, -Math.sqrt(1 - t1 / T2)) + X * Math.exp(-r * T2) * CBND(-f2, d2, -Math.sqrt(t1 / T2)) -
-          Math.exp(-b * (T2 - t1)) * (1 - (v * v) / (2 * b)) * S * Math.exp((b - r) * T2) * CND(-f1) * CND(e2);
       }
+      return X * Math.exp(-r * T2) * CND(-d2) - S * Math.exp((b - r) * T2) * CND(-d1) +
+        S * Math.exp(-r * T2) * (v * v / (2 * b)) * (Math.pow(S / X, -2 * b / (v * v)) * CBND(-d1 + 2 * b * Math.sqrt(T2) / v, f1 - 2 * b * Math.sqrt(t1) / v, -Math.sqrt(t1 / T2)) - Math.exp(b * T2) * CBND(-e1, -d1, Math.sqrt(1 - t1 / T2))) +
+        S * Math.exp((b - r) * T2) * CBND(e1, -d1, -Math.sqrt(1 - t1 / T2)) + X * Math.exp(-r * T2) * CBND(-f2, d2, -Math.sqrt(t1 / T2)) -
+        Math.exp(-b * (T2 - t1)) * (1 - (v * v) / (2 * b)) * S * Math.exp((b - r) * T2) * CND(-f1) * CND(e2);
     }
 
     function ExtremeSpreadOption(TypeFlag, S, SMin, SMax, t1, T, r, b, v) {
       const eta = (TypeFlag === 1 || TypeFlag === 3) ? 1 : -1;
       const kappa = (TypeFlag === 1 || TypeFlag === 2) ? 1 : -1;
       const Mo = (kappa * eta === 1) ? SMax : SMin;
-      const mu1 = b - (v * v) / 2;
-      const mu = mu1 + v * v;
-      const m = Math.log(Mo / S);
+      const mu1 = b - (v * v) / 2, mu = mu1 + v * v, m = Math.log(Mo / S);
       if (kappa === 1) {
         return eta * (
           S * Math.exp((b - r) * T) * (1 + (v * v) / (2 * b)) * CND(eta * (-m + mu * T) / (v * Math.sqrt(T))) -
@@ -1692,20 +1820,18 @@
           Math.exp(-r * T) * Mo * CND(eta * (m - mu1 * t1) / (v * Math.sqrt(t1))) +
           Math.exp(-r * T) * Mo * (v * v / (2 * b)) * Math.exp(2 * mu1 * m / (v * v)) * CND(eta * (-m - mu1 * t1) / (v * Math.sqrt(t1)))
         );
-      } else {
-        return -eta * (
-          S * Math.exp((b - r) * T) * (1 + (v * v) / (2 * b)) * CND(eta * (m - mu * T) / (v * Math.sqrt(T))) +
-          Math.exp(-r * T) * Mo * CND(eta * (-m + mu1 * T) / (v * Math.sqrt(T))) -
-          Math.exp(-r * T) * Mo * (v * v / (2 * b)) * Math.exp(2 * mu1 * m / (v * v)) * CND(eta * (m + mu1 * T) / (v * Math.sqrt(T))) -
-          S * Math.exp((b - r) * T) * (1 + (v * v) / (2 * b)) * CND(eta * (-mu * (T - t1)) / (v * Math.sqrt(T - t1))) -
-          Math.exp(-r * (T - t1)) * S * Math.exp((b - r) * T) * (1 - (v * v) / (2 * b)) * CND(eta * (mu1 * (T - t1)) / (v * Math.sqrt(T - t1)))
-        );
       }
+      return -eta * (
+        S * Math.exp((b - r) * T) * (1 + (v * v) / (2 * b)) * CND(eta * (m - mu * T) / (v * Math.sqrt(T))) +
+        Math.exp(-r * T) * Mo * CND(eta * (-m + mu1 * T) / (v * Math.sqrt(T))) -
+        Math.exp(-r * T) * Mo * (v * v / (2 * b)) * Math.exp(2 * mu1 * m / (v * v)) * CND(eta * (m + mu1 * T) / (v * Math.sqrt(T))) -
+        S * Math.exp((b - r) * T) * (1 + (v * v) / (2 * b)) * CND(eta * (-mu * (T - t1)) / (v * Math.sqrt(T - t1))) -
+        Math.exp(-r * (T - t1)) * S * Math.exp((b - r) * T) * (1 - (v * v) / (2 * b)) * CND(eta * (mu1 * (T - t1)) / (v * Math.sqrt(T - t1)))
+      );
     }
 
     function StandardBarrier(TypeFlag, S, X, H, K, T, r, b, v) {
-      const mu = (b - (v * v) / 2) / (v * v);
-      const lambda = Math.sqrt(mu * mu + 2 * r / (v * v));
+      const mu = (b - (v * v) / 2) / (v * v), lambda = Math.sqrt(mu * mu + 2 * r / (v * v));
       const X1 = Math.log(S / X) / (v * Math.sqrt(T)) + (1 + mu) * v * Math.sqrt(T);
       const X2 = Math.log(S / H) / (v * Math.sqrt(T)) + (1 + mu) * v * Math.sqrt(T);
       const y1 = Math.log((H * H) / (S * X)) / (v * Math.sqrt(T)) + (1 + mu) * v * Math.sqrt(T);
@@ -1727,33 +1853,20 @@
 
       if (X >= H) {
         switch (TypeFlag) {
-          case "cdi": return f3 + f5;
-          case "cui": return f1 + f5;
-          case "pdi": return f2 - f3 + f4 + f5;
-          case "pui": return f1 - f2 + f4 + f5;
-          case "cdo": return f1 - f3 + f6;
-          case "cuo": return f6;
-          case "pdo": return f1 - f2 + f3 - f4 + f6;
-          case "puo": return f2 - f4 + f6;
+          case "cdi": return f3 + f5; case "cui": return f1 + f5; case "pdi": return f2 - f3 + f4 + f5; case "pui": return f1 - f2 + f4 + f5;
+          case "cdo": return f1 - f3 + f6; case "cuo": return f6; case "pdo": return f1 - f2 + f3 - f4 + f6; case "puo": return f2 - f4 + f6;
         }
       } else {
         switch (TypeFlag) {
-          case "cdi": return f1 - f2 + f4 + f5;
-          case "cui": return f2 - f3 + f4 + f5;
-          case "pdi": return f1 + f5;
-          case "pui": return f3 + f5;
-          case "cdo": return f2 + f6 - f4;
-          case "cuo": return f1 - f2 + f3 - f4 + f6;
-          case "pdo": return f6;
-          case "puo": return f1 - f3 + f6;
+          case "cdi": return f1 - f2 + f4 + f5; case "cui": return f2 - f3 + f4 + f5; case "pdi": return f1 + f5; case "pui": return f3 + f5;
+          case "cdo": return f2 + f6 - f4; case "cuo": return f1 - f2 + f3 - f4 + f6; case "pdo": return f6; case "puo": return f1 - f3 + f6;
         }
       }
       return 0;
     }
 
     function DoubleBarrier(TypeFlag, S, X, L, U, T, r, b, v, delta1, delta2) {
-      const F = U * Math.exp(delta1 * T);
-      const E = L * Math.exp(delta1 * T);
+      const F = U * Math.exp(delta1 * T), E = L * Math.exp(delta1 * T);
       let Sum1 = 0, Sum2 = 0, OutValue = 0;
 
       if (TypeFlag === "co" || TypeFlag === "ci") {
@@ -1794,27 +1907,18 @@
 
     function PartialTimeBarrier(TypeFlag, S, X, H, t1, T2, r, b, v) {
       const eta = TypeFlag === "cdoA" ? 1 : -1;
-      const d1 = (Math.log(S / X) + (b + (v * v) / 2) * T2) / (v * Math.sqrt(T2));
-      const d2 = d1 - v * Math.sqrt(T2);
-      const f1 = (Math.log(S / X) + 2 * Math.log(H / S) + (b + (v * v) / 2) * T2) / (v * Math.sqrt(T2));
-      const f2 = f1 - v * Math.sqrt(T2);
-      const e1 = (Math.log(S / H) + (b + (v * v) / 2) * t1) / (v * Math.sqrt(t1));
-      const e2 = e1 - v * Math.sqrt(t1);
-      const e3 = e1 + 2 * Math.log(H / S) / (v * Math.sqrt(t1));
-      const e4 = e3 - v * Math.sqrt(t1);
-      const mu = (b - (v * v) / 2) / (v * v);
-      const rho = Math.sqrt(t1 / T2);
-      const g1 = (Math.log(S / H) + (b + (v * v) / 2) * T2) / (v * Math.sqrt(T2));
-      const g2 = g1 - v * Math.sqrt(T2);
-      const g3 = g1 + 2 * Math.log(H / S) / (v * Math.sqrt(T2));
-      const g4 = g3 - v * Math.sqrt(T2);
+      const d1 = (Math.log(S / X) + (b + (v * v) / 2) * T2) / (v * Math.sqrt(T2)), d2 = d1 - v * Math.sqrt(T2);
+      const f1 = (Math.log(S / X) + 2 * Math.log(H / S) + (b + (v * v) / 2) * T2) / (v * Math.sqrt(T2)), f2 = f1 - v * Math.sqrt(T2);
+      const e1 = (Math.log(S / H) + (b + (v * v) / 2) * t1) / (v * Math.sqrt(t1)), e2 = e1 - v * Math.sqrt(t1);
+      const e3 = e1 + 2 * Math.log(H / S) / (v * Math.sqrt(t1)), e4 = e3 - v * Math.sqrt(t1);
+      const mu = (b - (v * v) / 2) / (v * v), rho = Math.sqrt(t1 / T2);
+      const g1 = (Math.log(S / H) + (b + (v * v) / 2) * T2) / (v * Math.sqrt(T2)), g2 = g1 - v * Math.sqrt(T2);
+      const g3 = g1 + 2 * Math.log(H / S) / (v * Math.sqrt(T2)), g4 = g3 - v * Math.sqrt(T2);
 
-      const z1 = CND(e2) - Math.pow(H / S, 2 * mu) * CND(e4);
-      const z2 = CND(-e2) - Math.pow(H / S, 2 * mu) * CND(-e4);
+      const z1 = CND(e2) - Math.pow(H / S, 2 * mu) * CND(e4), z2 = CND(-e2) - Math.pow(H / S, 2 * mu) * CND(-e4);
       const z3 = CBND(g2, e2, rho) - Math.pow(H / S, 2 * mu) * CBND(g4, -e4, -rho);
       const z4 = CBND(-g2, -e2, rho) - Math.pow(H / S, 2 * mu) * CBND(-g4, e4, -rho);
-      const z5 = CND(e1) - Math.pow(H / S, 2 * (mu + 1)) * CND(e3);
-      const z6 = CND(-e1) - Math.pow(H / S, 2 * (mu + 1)) * CND(-e3);
+      const z5 = CND(e1) - Math.pow(H / S, 2 * (mu + 1)) * CND(e3), z6 = CND(-e1) - Math.pow(H / S, 2 * (mu + 1)) * CND(-e3);
       const z7 = CBND(g1, e1, rho) - Math.pow(H / S, 2 * (mu + 1)) * CBND(g3, -e3, -rho);
       const z8 = CBND(-g1, -e1, rho) - Math.pow(H / S, 2 * (mu + 1)) * CBND(-g3, e3, -rho);
 
@@ -1841,80 +1945,54 @@
           X * Math.exp(-r * T2) * (CBND(-d2, -e2, rho) - Math.pow(H / S, 2 * mu) * CBND(-f2, e4, -rho)) +
           S * Math.exp((b - r) * T2) * (CBND(g1, e1, rho) - Math.pow(H / S, 2 * (mu + 1)) * CBND(g3, -e3, -rho)) -
           X * Math.exp(-r * T2) * (CBND(g2, e2, rho) - Math.pow(H / S, 2 * mu) * CBND(g4, -e4, -rho));
-      } else if (TypeFlag === "pdoA") {
-        return PartialTimeBarrier("cdoA", S, X, H, t1, T2, r, b, v) - S * Math.exp((b - r) * T2) * z5 + X * Math.exp(-r * T2) * z1;
-      } else if (TypeFlag === "puoA") {
-        return PartialTimeBarrier("cuoA", S, X, H, t1, T2, r, b, v) - S * Math.exp((b - r) * T2) * z6 + X * Math.exp(-r * T2) * z2;
-      } else if (TypeFlag === "poB1") {
-        return PartialTimeBarrier("coB1", S, X, H, t1, T2, r, b, v) - S * Math.exp((b - r) * T2) * z8 + X * Math.exp(-r * T2) * z4 - S * Math.exp((b - r) * T2) * z7 + X * Math.exp(-r * T2) * z3;
-      } else if (TypeFlag === "pdoB2") {
-        return PartialTimeBarrier("cdoB2", S, X, H, t1, T2, r, b, v) - S * Math.exp((b - r) * T2) * z7 + X * Math.exp(-r * T2) * z3;
-      } else {
-        return PartialTimeBarrier("cuoB2", S, X, H, t1, T2, r, b, v) - S * Math.exp((b - r) * T2) * z8 + X * Math.exp(-r * T2) * z4;
-      }
+      } else if (TypeFlag === "pdoA") return PartialTimeBarrier("cdoA", S, X, H, t1, T2, r, b, v) - S * Math.exp((b - r) * T2) * z5 + X * Math.exp(-r * T2) * z1;
+      else if (TypeFlag === "puoA") return PartialTimeBarrier("cuoA", S, X, H, t1, T2, r, b, v) - S * Math.exp((b - r) * T2) * z6 + X * Math.exp(-r * T2) * z2;
+      else if (TypeFlag === "poB1") return PartialTimeBarrier("coB1", S, X, H, t1, T2, r, b, v) - S * Math.exp((b - r) * T2) * z8 + X * Math.exp(-r * T2) * z4 - S * Math.exp((b - r) * T2) * z7 + X * Math.exp(-r * T2) * z3;
+      else if (TypeFlag === "pdoB2") return PartialTimeBarrier("cdoB2", S, X, H, t1, T2, r, b, v) - S * Math.exp((b - r) * T2) * z7 + X * Math.exp(-r * T2) * z3;
+      return PartialTimeBarrier("cuoB2", S, X, H, t1, T2, r, b, v) - S * Math.exp((b - r) * T2) * z8 + X * Math.exp(-r * T2) * z4;
     }
 
     function TwoAssetBarrier(TypeFlag, S1, S2, X, H, T, r, b1, b2, v1, v2, rho) {
-      const mu1 = b1 - (v1 * v1) / 2;
-      const mu2 = b2 - (v2 * v2) / 2;
-      const d1 = (Math.log(S1 / X) + (mu1 + (v1 * v1) / 2) * T) / (v1 * Math.sqrt(T));
-      const d2 = d1 - v1 * Math.sqrt(T);
-      const d3 = d1 + 2 * rho * Math.log(H / S2) / (v2 * Math.sqrt(T));
-      const d4 = d2 + 2 * rho * Math.log(H / S2) / (v2 * Math.sqrt(T));
-      const e1 = (Math.log(H / S2) - (mu2 + rho * v1 * v2) * T) / (v2 * Math.sqrt(T));
-      const e2 = e1 + rho * v1 * Math.sqrt(T);
-      const e3 = e1 - 2 * Math.log(H / S2) / (v2 * Math.sqrt(T));
-      const e4 = e2 - 2 * Math.log(H / S2) / (v2 * Math.sqrt(T));
+      const mu1 = b1 - (v1 * v1) / 2, mu2 = b2 - (v2 * v2) / 2;
+      const d1 = (Math.log(S1 / X) + (mu1 + (v1 * v1) / 2) * T) / (v1 * Math.sqrt(T)), d2 = d1 - v1 * Math.sqrt(T);
+      const d3 = d1 + 2 * rho * Math.log(H / S2) / (v2 * Math.sqrt(T)), d4 = d2 + 2 * rho * Math.log(H / S2) / (v2 * Math.sqrt(T));
+      const e1 = (Math.log(H / S2) - (mu2 + rho * v1 * v2) * T) / (v2 * Math.sqrt(T)), e2 = e1 + rho * v1 * Math.sqrt(T);
+      const e3 = e1 - 2 * Math.log(H / S2) / (v2 * Math.sqrt(T)), e4 = e2 - 2 * Math.log(H / S2) / (v2 * Math.sqrt(T));
 
-      const eta = (TypeFlag.startsWith("c")) ? 1 : -1;
-      const phi = (TypeFlag.includes("u")) ? 1 : -1;
+      const eta = TypeFlag.startsWith("c") ? 1 : -1;
+      const phi = TypeFlag.includes("u") ? 1 : -1;
 
       const KnockOutValue = eta * S1 * Math.exp((b1 - r) * T) * (
-        CBND(eta * d1, phi * e1, -eta * phi * rho) -
-        Math.exp(2 * (mu2 + rho * v1 * v2) * Math.log(H / S2) / (v2 * v2)) * CBND(eta * d3, phi * e3, -eta * phi * rho)
+        CBND(eta * d1, phi * e1, -eta * phi * rho) - Math.exp(2 * (mu2 + rho * v1 * v2) * Math.log(H / S2) / (v2 * v2)) * CBND(eta * d3, phi * e3, -eta * phi * rho)
       ) - eta * Math.exp(-r * T) * X * (
-        CBND(eta * d2, phi * e2, -eta * phi * rho) -
-        Math.exp(2 * mu2 * Math.log(H / S2) / (v2 * v2)) * CBND(eta * d4, phi * e4, -eta * phi * rho)
+        CBND(eta * d2, phi * e2, -eta * phi * rho) - Math.exp(2 * mu2 * Math.log(H / S2) / (v2 * v2)) * CBND(eta * d4, phi * e4, -eta * phi * rho)
       );
 
       if (TypeFlag.endsWith("o")) return KnockOutValue;
-      if (TypeFlag.startsWith("c")) return GBlackScholes("c", S1, X, T, r, b1, v1) - KnockOutValue;
-      return GBlackScholes("p", S1, X, T, r, b1, v1) - KnockOutValue;
+      return GBlackScholes(TypeFlag.startsWith("c") ? "c" : "p", S1, X, T, r, b1, v1) - KnockOutValue;
     }
 
     function PartialTimeTwoAssetBarrier(TypeFlag, S1, S2, X, H, t1, T2, r, b1, b2, v1, v2, rho) {
       const phi = (TypeFlag === "cdo" || TypeFlag === "pdo" || TypeFlag === "cdi" || TypeFlag === "pdi") ? -1 : 1;
       const eta = (TypeFlag === "cdo" || TypeFlag === "cuo" || TypeFlag === "cdi" || TypeFlag === "cui") ? 1 : -1;
-      const mu1 = b1 - (v1 * v1) / 2;
-      const mu2 = b2 - (v2 * v2) / 2;
-      const d1 = (Math.log(S1 / X) + (mu1 + v1 * v1) * T2) / (v1 * Math.sqrt(T2));
-      const d2 = d1 - v1 * Math.sqrt(T2);
-      const d3 = d1 + 2 * rho * Math.log(H / S2) / (v2 * Math.sqrt(T2));
-      const d4 = d2 + 2 * rho * Math.log(H / S2) / (v2 * Math.sqrt(T2));
-      const e1 = (Math.log(H / S2) - (mu2 + rho * v1 * v2) * t1) / (v2 * Math.sqrt(t1));
-      const e2 = e1 + rho * v1 * Math.sqrt(t1);
-      const e3 = e1 - 2 * Math.log(H / S2) / (v2 * Math.sqrt(t1));
-      const e4 = e2 - 2 * Math.log(H / S2) / (v2 * Math.sqrt(t1));
+      const mu1 = b1 - (v1 * v1) / 2, mu2 = b2 - (v2 * v2) / 2;
+      const d1 = (Math.log(S1 / X) + (mu1 + v1 * v1) * T2) / (v1 * Math.sqrt(T2)), d2 = d1 - v1 * Math.sqrt(T2);
+      const d3 = d1 + 2 * rho * Math.log(H / S2) / (v2 * Math.sqrt(T2)), d4 = d2 + 2 * rho * Math.log(H / S2) / (v2 * Math.sqrt(T2));
+      const e1 = (Math.log(H / S2) - (mu2 + rho * v1 * v2) * t1) / (v2 * Math.sqrt(t1)), e2 = e1 + rho * v1 * Math.sqrt(t1);
+      const e3 = e1 - 2 * Math.log(H / S2) / (v2 * Math.sqrt(t1)), e4 = e2 - 2 * Math.log(H / S2) / (v2 * Math.sqrt(t1));
 
       const OutBarrierValue = eta * S1 * Math.exp((b1 - r) * T2) * (
-        CBND(eta * d1, phi * e1, -eta * phi * rho * Math.sqrt(t1 / T2)) -
-        Math.exp(2 * Math.log(H / S2) * (mu2 + rho * v1 * v2) / (v2 * v2)) * CBND(eta * d3, phi * e3, -eta * phi * rho * Math.sqrt(t1 / T2))
+        CBND(eta * d1, phi * e1, -eta * phi * rho * Math.sqrt(t1 / T2)) - Math.exp(2 * Math.log(H / S2) * (mu2 + rho * v1 * v2) / (v2 * v2)) * CBND(eta * d3, phi * e3, -eta * phi * rho * Math.sqrt(t1 / T2))
       ) - eta * Math.exp(-r * T2) * X * (
-        CBND(eta * d2, phi * e2, -eta * phi * rho * Math.sqrt(t1 / T2)) -
-        Math.exp(2 * Math.log(H / S2) * mu2 / (v2 * v2)) * CBND(eta * d4, phi * e4, -eta * phi * rho * Math.sqrt(t1 / T2))
+        CBND(eta * d2, phi * e2, -eta * phi * rho * Math.sqrt(t1 / T2)) - Math.exp(2 * Math.log(H / S2) * mu2 / (v2 * v2)) * CBND(eta * d4, phi * e4, -eta * phi * rho * Math.sqrt(t1 / T2))
       );
 
       if (TypeFlag.endsWith("o")) return OutBarrierValue;
-      if (TypeFlag.startsWith("c")) return GBlackScholes("c", S1, X, T2, r, b1, v1) - OutBarrierValue;
-      return GBlackScholes("p", S1, X, T2, r, b1, v1) - OutBarrierValue;
+      return GBlackScholes(TypeFlag.startsWith("c") ? "c" : "p", S1, X, T2, r, b1, v1) - OutBarrierValue;
     }
 
     function LookBarrier(TypeFlag, S, X, H, t1, T2, r, b, v) {
-      const hh = Math.log(H / S);
-      const K = Math.log(X / S);
-      const mu1 = b - (v * v) / 2;
-      const mu2 = b + (v * v) / 2;
-      const rho = Math.sqrt(t1 / T2);
+      const hh = Math.log(H / S), K = Math.log(X / S), mu1 = b - (v * v) / 2, mu2 = b + (v * v) / 2, rho = Math.sqrt(t1 / T2);
       const eta = (TypeFlag === "cuo" || TypeFlag === "cui") ? 1 : -1;
       const m = eta === 1 ? Math.min(hh, K) : Math.max(hh, K);
 
@@ -1955,14 +2033,10 @@
       const mu = (b + (v * v) / 2) / (v * v);
       const lambda1 = Math.exp(-0.5 * v * v * T * (mu + 0.5) * (mu - 0.5));
       const lambda2 = Math.exp(-0.5 * v * v * T * (mu - 0.5) * (mu - 1.5));
-      const d1 = Math.log((U * U) / (S * X)) / (v * Math.sqrt(T)) + mu * v * Math.sqrt(T);
-      const d2 = d1 - (mu + 0.5) * v * Math.sqrt(T);
-      const d3 = Math.log((U * U) / (S * X)) / (v * Math.sqrt(T)) + (mu - 1) * v * Math.sqrt(T);
-      const d4 = d3 - (mu - 0.5) * v * Math.sqrt(T);
-      const e1 = Math.log((L * L) / (S * X)) / (v * Math.sqrt(T)) + mu * v * Math.sqrt(T);
-      const e2 = e1 - (mu + 0.5) * v * Math.sqrt(T);
-      const e3 = Math.log((L * L) / (S * X)) / (v * Math.sqrt(T)) + (mu - 1) * v * Math.sqrt(T);
-      const e4 = e3 - (mu - 0.5) * v * Math.sqrt(T);
+      const d1 = Math.log((U * U) / (S * X)) / (v * Math.sqrt(T)) + mu * v * Math.sqrt(T), d2 = d1 - (mu + 0.5) * v * Math.sqrt(T);
+      const d3 = Math.log((U * U) / (S * X)) / (v * Math.sqrt(T)) + (mu - 1) * v * Math.sqrt(T), d4 = d3 - (mu - 0.5) * v * Math.sqrt(T);
+      const e1 = Math.log((L * L) / (S * X)) / (v * Math.sqrt(T)) + mu * v * Math.sqrt(T), e2 = e1 - (mu + 0.5) * v * Math.sqrt(T);
+      const e3 = Math.log((L * L) / (S * X)) / (v * Math.sqrt(T)) + (mu - 1) * v * Math.sqrt(T), e4 = e3 - (mu - 0.5) * v * Math.sqrt(T);
 
       const Value = eta * (1 / (U - L)) * (
         S * Math.exp((b - r) * T) * Math.pow(S, -2 * mu) * Math.pow(S * X, mu + 0.5) / (2 * (mu + 0.5)) * (
@@ -1980,11 +2054,8 @@
     }
 
     function GapOption(CallPutFlag, S, X1, X2, T, r, b, v) {
-      const d1 = (Math.log(S / X1) + (b + (v * v) / 2) * T) / (v * Math.sqrt(T));
-      const d2 = d1 - v * Math.sqrt(T);
-      return CallPutFlag === "c"
-        ? S * Math.exp((b - r) * T) * CND(d1) - X2 * Math.exp(-r * T) * CND(d2)
-        : X2 * Math.exp(-r * T) * CND(-d2) - S * Math.exp((b - r) * T) * CND(-d1);
+      const d1 = (Math.log(S / X1) + (b + (v * v) / 2) * T) / (v * Math.sqrt(T)), d2 = d1 - v * Math.sqrt(T);
+      return CallPutFlag === "c" ? S * Math.exp((b - r) * T) * CND(d1) - X2 * Math.exp(-r * T) * CND(d2) : X2 * Math.exp(-r * T) * CND(-d2) - S * Math.exp((b - r) * T) * CND(-d1);
     }
 
     function CashOrNothing(CallPutFlag, S, X, K, T, r, b, v) {
@@ -2013,22 +2084,17 @@
     }
 
     function BinaryBarrier(TypeFlag, S, X, H, K, T, r, b, v, eta, phi) {
-      const mu = (b - (v * v) / 2) / (v * v);
-      const lambda = Math.sqrt(mu * mu + 2 * r / (v * v));
+      const mu = (b - (v * v) / 2) / (v * v), lambda = Math.sqrt(mu * mu + 2 * r / (v * v));
       const X1 = Math.log(S / X) / (v * Math.sqrt(T)) + (mu + 1) * v * Math.sqrt(T);
       const X2 = Math.log(S / H) / (v * Math.sqrt(T)) + (mu + 1) * v * Math.sqrt(T);
       const y1 = Math.log((H * H) / (S * X)) / (v * Math.sqrt(T)) + (mu + 1) * v * Math.sqrt(T);
       const y2 = Math.log(H / S) / (v * Math.sqrt(T)) + (mu + 1) * v * Math.sqrt(T);
       const Z = Math.log(H / S) / (v * Math.sqrt(T)) + lambda * v * Math.sqrt(T);
 
-      const a1 = S * Math.exp((b - r) * T) * CND(phi * X1);
-      const b1 = K * Math.exp(-r * T) * CND(phi * X1 - phi * v * Math.sqrt(T));
-      const a2 = S * Math.exp((b - r) * T) * CND(phi * X2);
-      const b2 = K * Math.exp(-r * T) * CND(phi * X2 - phi * v * Math.sqrt(T));
-      const a3 = S * Math.exp((b - r) * T) * Math.pow(H / S, 2 * (mu + 1)) * CND(eta * y1);
-      const b3 = K * Math.exp(-r * T) * Math.pow(H / S, 2 * mu) * CND(eta * y1 - eta * v * Math.sqrt(T));
-      const a4 = S * Math.exp((b - r) * T) * Math.pow(H / S, 2 * (mu + 1)) * CND(eta * y2);
-      const b4 = K * Math.exp(-r * T) * Math.pow(H / S, 2 * mu) * CND(eta * y2 - eta * v * Math.sqrt(T));
+      const a1 = S * Math.exp((b - r) * T) * CND(phi * X1), b1 = K * Math.exp(-r * T) * CND(phi * X1 - phi * v * Math.sqrt(T));
+      const a2 = S * Math.exp((b - r) * T) * CND(phi * X2), b2 = K * Math.exp(-r * T) * CND(phi * X2 - phi * v * Math.sqrt(T));
+      const a3 = S * Math.exp((b - r) * T) * Math.pow(H / S, 2 * (mu + 1)) * CND(eta * y1), b3 = K * Math.exp(-r * T) * Math.pow(H / S, 2 * mu) * CND(eta * y1 - eta * v * Math.sqrt(T));
+      const a4 = S * Math.exp((b - r) * T) * Math.pow(H / S, 2 * (mu + 1)) * CND(eta * y2), b4 = K * Math.exp(-r * T) * Math.pow(H / S, 2 * mu) * CND(eta * y2 - eta * v * Math.sqrt(T));
       const a5 = K * (Math.pow(H / S, mu + lambda) * CND(eta * Z) + Math.pow(H / S, mu - lambda) * CND(eta * Z - 2 * eta * lambda * v * Math.sqrt(T)));
 
       if (X >= H) {
@@ -2077,9 +2143,7 @@
     }
 
     function GeometricAverageRateOption(CallPutFlag, S, SA, X, T, T2, r, b, v) {
-      const bA = 0.5 * (b - (v * v) / 6);
-      const vA = v / Math.sqrt(3);
-      const t1 = T - T2;
+      const bA = 0.5 * (b - (v * v) / 6), vA = v / Math.sqrt(3), t1 = T - T2;
       if (t1 > 0) {
         const Xadj = ((t1 + T2) / T2) * X - (t1 / T2) * SA;
         return GBlackScholes(CallPutFlag, S, Xadj, T2, r, bA, vA) * (T2 / (t1 + T2));
@@ -2091,9 +2155,7 @@
       const m1 = (Math.exp(b * T) - Math.exp(b * tau)) / (b * (T - tau));
       const m2 = 2 * Math.exp((2 * b + v * v) * T) / ((b + v * v) * (2 * b + v * v) * Math.pow(T - tau, 2)) +
         2 * Math.exp((2 * b + v * v) * tau) / (b * Math.pow(T - tau, 2)) * (1 / (2 * b + v * v) - Math.exp(b * (T - tau)) / (b + v * v));
-      const bA = Math.log(m1) / T;
-      const vA = Math.sqrt(Math.max(1e-10, Math.log(m2) / T - 2 * bA));
-      const t1 = T - T2;
+      const bA = Math.log(m1) / T, vA = Math.sqrt(Math.max(1e-10, Math.log(m2) / T - 2 * bA)), t1 = T - T2;
       if (t1 > 0) {
         const Xadj = (T / T2) * X - (t1 / T2) * SA;
         return GBlackScholes(CallPutFlag, S, Xadj, T2, r, bA, vA) * (T2 / T);
@@ -2104,35 +2166,27 @@
     function LevyAsian(CallPutFlag, S, SA, X, T, T2, r, b, v) {
       const SE = (S / (T * b)) * (Math.exp((b - r) * T2) - Math.exp(-r * T2));
       const m = (2 * S * S / (b + v * v)) * ((Math.exp((2 * b + v * v) * T2) - 1) / (2 * b + v * v) - (Math.exp(b * T2) - 1) / b);
-      const d = m / (T * T);
-      const Sv = Math.log(d) - 2 * (r * T2 + Math.log(SE));
-      const XStar = X - ((T - T2) / T) * SA;
-      const d1 = (1 / Math.sqrt(Sv)) * (Math.log(d) / 2 - Math.log(XStar));
-      const d2 = d1 - Math.sqrt(Sv);
+      const d = m / (T * T), Sv = Math.log(d) - 2 * (r * T2 + Math.log(SE)), XStar = X - ((T - T2) / T) * SA;
+      const d1 = (1 / Math.sqrt(Sv)) * (Math.log(d) / 2 - Math.log(XStar)), d2 = d1 - Math.sqrt(Sv);
       if (CallPutFlag === "c") return SE * CND(d1) - XStar * Math.exp(-r * T2) * CND(d2);
       return (SE * CND(d1) - XStar * Math.exp(-r * T2) * CND(d2)) - SE + XStar * Math.exp(-r * T2);
     }
 
     function ForEquOptInDomCur(CallPutFlag, E, S, X, T, r, q, vS, vE, rho) {
       const v = Math.sqrt(vE * vE + vS * vS + 2 * rho * vE * vS);
-      const d1 = (Math.log((E * S) / X) + (r - q + (v * v) / 2) * T) / (v * Math.sqrt(T));
-      const d2 = d1 - v * Math.sqrt(T);
-      return CallPutFlag === "c"
-        ? E * S * Math.exp(-q * T) * CND(d1) - X * Math.exp(-r * T) * CND(d2)
-        : X * Math.exp(-r * T) * CND(-d2) - E * S * Math.exp(-q * T) * CND(-d1);
+      const d1 = (Math.log((E * S) / X) + (r - q + (v * v) / 2) * T) / (v * Math.sqrt(T)), d2 = d1 - v * Math.sqrt(T);
+      return CallPutFlag === "c" ? E * S * Math.exp(-q * T) * CND(d1) - X * Math.exp(-r * T) * CND(d2) : X * Math.exp(-r * T) * CND(-d2) - E * S * Math.exp(-q * T) * CND(-d1);
     }
 
     function Quanto(CallPutFlag, Ep, S, X, T, r, rf, q, vS, vE, rho) {
-      const d1 = (Math.log(S / X) + (rf - q - rho * vS * vE + (vS * vS) / 2) * T) / (vS * Math.sqrt(T));
-      const d2 = d1 - vS * Math.sqrt(T);
+      const d1 = (Math.log(S / X) + (rf - q - rho * vS * vE + (vS * vS) / 2) * T) / (vS * Math.sqrt(T)), d2 = d1 - vS * Math.sqrt(T);
       return CallPutFlag === "c"
         ? Ep * (S * Math.exp((rf - r - q - rho * vS * vE) * T) * CND(d1) - X * Math.exp(-r * T) * CND(d2))
         : Ep * (X * Math.exp(-r * T) * CND(-d2) - S * Math.exp((rf - r - q - rho * vS * vE) * T) * CND(-d1));
     }
 
     function EquityLinkedFXO(CallPutFlag, E, S, X, T, r, rf, q, vS, vE, rho) {
-      const d1 = (Math.log(E / X) + (r - rf + rho * vS * vE + (vE * vE) / 2) * T) / (vE * Math.sqrt(T));
-      const d2 = d1 - vE * Math.sqrt(T);
+      const d1 = (Math.log(E / X) + (r - rf + rho * vS * vE + (vE * vE) / 2) * T) / (vE * Math.sqrt(T)), d2 = d1 - vE * Math.sqrt(T);
       return CallPutFlag === "c"
         ? E * S * Math.exp(-q * T) * CND(d1) - X * S * Math.exp((rf - r - q - rho * vS * vE) * T) * CND(d2)
         : X * S * Math.exp((rf - r - q - rho * vS * vE) * T) * CND(-d2) - E * S * Math.exp(-q * T) * CND(-d1);
@@ -2141,17 +2195,13 @@
     function TakeoverFXoption(v, b, E, X, T, r, rf, vV, vE, rho) {
       const a1 = (Math.log(v / b) + (rf - rho * vE * vV - (vV * vV) / 2) * T) / (vV * Math.sqrt(T));
       const a2 = (Math.log(E / X) + (r - rf - (vE * vE) / 2) * T) / (vE * Math.sqrt(T));
-      return b * (E * Math.exp(-rf * T) * CBND(a2 + vE * Math.sqrt(T), -a1 - rho * vE * Math.sqrt(T), -rho) -
-        X * Math.exp(-r * T) * CBND(-a1, a2, -rho));
+      return b * (E * Math.exp(-rf * T) * CBND(a2 + vE * Math.sqrt(T), -a1 - rho * vE * Math.sqrt(T), -rho) - X * Math.exp(-r * T) * CBND(-a1, a2, -rho));
     }
 
     function Swaption(CallPutFlag, t1, m, F, X, T, r, v) {
-      const d1 = (Math.log(F / X) + (v * v / 2) * T) / (v * Math.sqrt(T));
-      const d2 = d1 - v * Math.sqrt(T);
+      const d1 = (Math.log(F / X) + (v * v / 2) * T) / (v * Math.sqrt(T)), d2 = d1 - v * Math.sqrt(T);
       const annuity = (1 - 1 / Math.pow(1 + F / m, t1 * m)) / F;
-      return CallPutFlag === "c"
-        ? annuity * Math.exp(-r * T) * (F * CND(d1) - X * CND(d2))
-        : annuity * Math.exp(-r * T) * (X * CND(-d2) - F * CND(-d1));
+      return CallPutFlag === "c" ? annuity * Math.exp(-r * T) * (F * CND(d1) - X * CND(d2)) : annuity * Math.exp(-r * T) * (X * CND(-d2) - F * CND(-d1));
     }
 
     function VasicekBondPrice(t1, T, r, theta, kappa, v) {
@@ -2162,35 +2212,21 @@
 
     function VasicekBondOption(CallPutFlag, F, X, tau, T, r, theta, kappa, v) {
       const Xnorm = X / F;
-      const PtT = VasicekBondPrice(0, T, r, theta, kappa, v);
-      const Pt_tau = VasicekBondPrice(0, tau, r, theta, kappa, v);
+      const PtT = VasicekBondPrice(0, T, r, theta, kappa, v), Pt_tau = VasicekBondPrice(0, tau, r, theta, kappa, v);
       const vp = Math.sqrt((v * v) * (1 - Math.exp(-2 * kappa * T)) / (2 * kappa)) * (1 - Math.exp(-kappa * (tau - T))) / kappa;
       const H = (1 / vp) * Math.log(Pt_tau / (PtT * Xnorm)) + vp / 2;
-      return CallPutFlag === "c"
-        ? F * (Pt_tau * CND(H) - Xnorm * PtT * CND(H - vp))
-        : F * (Xnorm * PtT * CND(-H + vp) - Pt_tau * CND(-H));
+      return CallPutFlag === "c" ? F * (Pt_tau * CND(H) - Xnorm * PtT * CND(H - vp)) : F * (Xnorm * PtT * CND(-H + vp) - Pt_tau * CND(-H));
     }
 
     function CRRBinomial(AmeEurFlag, CallPutFlag, S, X, T, r, b, v, n) {
       const OptionValue = new Float64Array(n + 1);
       const z = CallPutFlag === "c" ? 1 : -1;
-      const dt = T / n;
-      const u = Math.exp(v * Math.sqrt(dt));
-      const d = 1 / u;
-      const p = (Math.exp(b * dt) - d) / (u - d);
-      const Df = Math.exp(-r * dt);
-
-      for (let i = 0; i <= n; i++) {
-        OptionValue[i] = Math.max(0, z * (S * Math.pow(u, i) * Math.pow(d, n - i) - X));
-      }
+      const dt = T / n, u = Math.exp(v * Math.sqrt(dt)), d = 1 / u, p = (Math.exp(b * dt) - d) / (u - d), Df = Math.exp(-r * dt);
+      for (let i = 0; i <= n; i++) OptionValue[i] = Math.max(0, z * (S * Math.pow(u, i) * Math.pow(d, n - i) - X));
       for (let j = n - 1; j >= 0; j--) {
         for (let i = 0; i <= j; i++) {
           const cont = (p * OptionValue[i + 1] + (1 - p) * OptionValue[i]) * Df;
-          if (AmeEurFlag === "e") {
-            OptionValue[i] = cont;
-          } else {
-            OptionValue[i] = Math.max(z * (S * Math.pow(u, i) * Math.pow(d, Math.abs(i - j)) - X), cont);
-          }
+          OptionValue[i] = AmeEurFlag === "e" ? cont : Math.max(z * (S * Math.pow(u, i) * Math.pow(d, Math.abs(i - j)) - X), cont);
         }
       }
       return OptionValue[0];
@@ -2202,37 +2238,24 @@
       if (Math.abs(logSH) > 1e-6) {
         for (let i = 1; i <= 100; i++) {
           const req = Math.floor((i * i * v * v * T) / (logSH * logSH));
-          if (n < req) {
-            n = Math.min(800, req);
-            break;
-          }
+          if (n < req) { n = Math.min(800, req); break; }
         }
       }
       const OptionValue = new Float64Array(n + 1);
       const z = (TypeFlag === "cuo" || TypeFlag === "cdo") ? 1 : -1;
       const phi = (TypeFlag === "cuo" || TypeFlag === "puo") ? 1 : -1;
-      const dt = T / n;
-      const u = Math.exp(v * Math.sqrt(dt));
-      const d = 1 / u;
-      const p = (Math.exp(b * dt) - d) / (u - d);
-      const Df = Math.exp(-r * dt);
+      const dt = T / n, u = Math.exp(v * Math.sqrt(dt)), d = 1 / u, p = (Math.exp(b * dt) - d) / (u - d), Df = Math.exp(-r * dt);
 
       for (let i = 0; i <= n; i++) {
         const asset = S * Math.pow(u, i) * Math.pow(d, n - i);
-        if ((phi === 1 && asset >= H) || (phi === -1 && asset <= H)) OptionValue[i] = 0;
-        else OptionValue[i] = Math.max(0, z * (asset - X));
+        OptionValue[i] = ((phi === 1 && asset >= H) || (phi === -1 && asset <= H)) ? 0 : Math.max(0, z * (asset - X));
       }
       for (let j = n - 1; j >= 0; j--) {
         for (let i = 0; i <= j; i++) {
           const AssetPrice = S * Math.pow(u, i) * Math.pow(d, Math.abs(i - j));
           const cont = (p * OptionValue[i + 1] + (1 - p) * OptionValue[i]) * Df;
-          if (phi === 1) {
-            if (AssetPrice >= H) OptionValue[i] = 0;
-            else OptionValue[i] = AmeEurFlag === "e" ? cont : Math.max(z * (AssetPrice - X), cont);
-          } else {
-            if (AssetPrice <= H) OptionValue[i] = 0;
-            else OptionValue[i] = AmeEurFlag === "e" ? cont : Math.max(z * (AssetPrice - X), cont);
-          }
+          if ((phi === 1 && AssetPrice >= H) || (phi === -1 && AssetPrice <= H)) OptionValue[i] = 0;
+          else OptionValue[i] = AmeEurFlag === "e" ? cont : Math.max(z * (AssetPrice - X), cont);
         }
       }
       return OptionValue[0];
@@ -2240,12 +2263,8 @@
 
     function ConvertibleBond(AmeEurFlag, S, X, T2, t1, r, k, q, v, F, Coupon, n) {
       const CRatio = F / X;
-      const OptionValue = new Float64Array(n + 1);
-      const ConversionProbability = new Float64Array(n + 1);
-      const dt = T2 / n;
-      const u = Math.exp(v * Math.sqrt(dt));
-      const d = 1 / u;
-      const p = (Math.exp((r - q) * dt) - d) / (u - d);
+      const OptionValue = new Float64Array(n + 1), ConversionProbability = new Float64Array(n + 1);
+      const dt = T2 / n, u = Math.exp(v * Math.sqrt(dt)), d = 1 / u, p = (Math.exp((r - q) * dt) - d) / (u - d);
 
       for (let i = 0; i <= n; i++) {
         const StockPrice = S * Math.pow(u, i) * Math.pow(d, n - i);
@@ -2274,11 +2293,7 @@
           } else {
             const convVal = CRatio * (StockPrice - X) + F;
             OptionValue[i] = Math.max(convVal, holdVal);
-            if (OptionValue[i] === convVal) {
-              ConversionProbability[i] = 1;
-            } else {
-              ConversionProbability[i] = p * ConversionProbability[i + 1] + (1 - p) * ConversionProbability[i];
-            }
+            ConversionProbability[i] = OptionValue[i] === convVal ? 1 : (p * ConversionProbability[i + 1] + (1 - p) * ConversionProbability[i]);
           }
         }
       }
@@ -2288,22 +2303,16 @@
     function TrinomialTree(AmeEurFlag, CallPutFlag, S, X, T, r, b, v, n) {
       const OptionValue = new Float64Array(n * 2 + 1);
       const z = CallPutFlag === "c" ? 1 : -1;
-      const dt = T / n;
-      const u = Math.exp(v * Math.sqrt(2 * dt));
-      const d = Math.exp(-v * Math.sqrt(2 * dt));
+      const dt = T / n, u = Math.exp(v * Math.sqrt(2 * dt)), d = Math.exp(-v * Math.sqrt(2 * dt));
       const pu = Math.pow((Math.exp(b * dt / 2) - Math.exp(-v * Math.sqrt(dt / 2))) / (Math.exp(v * Math.sqrt(dt / 2)) - Math.exp(-v * Math.sqrt(dt / 2))), 2);
       const pd = Math.pow((Math.exp(v * Math.sqrt(dt / 2)) - Math.exp(b * dt / 2)) / (Math.exp(v * Math.sqrt(dt / 2)) - Math.exp(-v * Math.sqrt(dt / 2))), 2);
-      const pm = 1 - pu - pd;
-      const Df = Math.exp(-r * dt);
+      const pm = 1 - pu - pd, Df = Math.exp(-r * dt);
 
-      for (let i = 0; i <= 2 * n; i++) {
-        OptionValue[i] = Math.max(0, z * (S * Math.pow(u, Math.max(i - n, 0)) * Math.pow(d, Math.max(n - i, 0)) - X));
-      }
+      for (let i = 0; i <= 2 * n; i++) OptionValue[i] = Math.max(0, z * (S * Math.pow(u, Math.max(i - n, 0)) * Math.pow(d, Math.max(n - i, 0)) - X));
       for (let j = n - 1; j >= 0; j--) {
         for (let i = 0; i <= j * 2; i++) {
           const cont = (pu * OptionValue[i + 2] + pm * OptionValue[i + 1] + pd * OptionValue[i]) * Df;
-          if (AmeEurFlag === "e") OptionValue[i] = cont;
-          else OptionValue[i] = Math.max(z * (S * Math.pow(u, Math.max(i - j, 0)) * Math.pow(d, Math.max(j - i, 0)) - X), cont);
+          OptionValue[i] = AmeEurFlag === "e" ? cont : Math.max(z * (S * Math.pow(u, Math.max(i - j, 0)) * Math.pow(d, Math.max(j - i, 0)) - X), cont);
         }
       }
       return OptionValue[0];
@@ -2323,15 +2332,11 @@
     function ThreeDimensionalBinomial(TypeFlag, AmeEurFlag, CallPutFlag, S1, S2, Q1, Q2, X1, X2, T, r, b1, b2, v1, v2, rho, nInput) {
       const n = Math.min(60, Math.max(4, Math.round(nInput)));
       const OptionValue = Array.from({ length: n + 1 }, () => new Float64Array(n + 1));
-      const dt = T / n;
-      const mu1 = b1 - (v1 * v1) / 2;
-      const mu2 = b2 - (v2 * v2) / 2;
-      const u = Math.exp(mu1 * dt + v1 * Math.sqrt(dt));
-      const d = Math.exp(mu1 * dt - v1 * Math.sqrt(dt));
+      const dt = T / n, mu1 = b1 - (v1 * v1) / 2, mu2 = b2 - (v2 * v2) / 2;
+      const u = Math.exp(mu1 * dt + v1 * Math.sqrt(dt)), d = Math.exp(mu1 * dt - v1 * Math.sqrt(dt));
 
       for (let j = 0; j <= n; j++) {
-        const Y1 = (2 * j - n) * Math.sqrt(dt);
-        const NodeValueS1 = S1 * Math.pow(u, j) * Math.pow(d, n - j);
+        const Y1 = (2 * j - n) * Math.sqrt(dt), NodeValueS1 = S1 * Math.pow(u, j) * Math.pow(d, n - j);
         for (let i = 0; i <= n; i++) {
           const y2 = rho * Y1 + Math.sqrt(1 - rho * rho) * (2 * i - n) * Math.sqrt(dt);
           const NodeValueS2 = S2 * Math.exp(mu2 * n * dt) * Math.exp(v2 * y2);
@@ -2340,15 +2345,12 @@
       }
       for (let m = n - 1; m >= 0; m--) {
         for (let j = 0; j <= m; j++) {
-          const Y1 = (2 * j - m) * Math.sqrt(dt);
-          const NodeValueS1 = S1 * Math.pow(u, j) * Math.pow(d, m - j);
+          const Y1 = (2 * j - m) * Math.sqrt(dt), NodeValueS1 = S1 * Math.pow(u, j) * Math.pow(d, m - j);
           for (let i = 0; i <= m; i++) {
             const y2 = rho * Y1 + Math.sqrt(1 - rho * rho) * (2 * i - m) * Math.sqrt(dt);
             const NodeValueS2 = S2 * Math.exp(mu2 * m * dt) * Math.exp(v2 * y2);
             let val = 0.25 * (OptionValue[j][i] + OptionValue[j + 1][i] + OptionValue[j][i + 1] + OptionValue[j + 1][i + 1]) * Math.exp(-r * dt);
-            if (AmeEurFlag === "a") {
-              val = Math.max(val, PayoffFunction(TypeFlag, CallPutFlag, NodeValueS1, NodeValueS2, Q1, Q2, X1, X2));
-            }
+            if (AmeEurFlag === "a") val = Math.max(val, PayoffFunction(TypeFlag, CallPutFlag, NodeValueS1, NodeValueS2, Q1, Q2, X1, X2));
             OptionValue[j][i] = val;
           }
         }
@@ -2364,19 +2366,14 @@
       const DownProbability = Array.from({ length: nSteps }, () => new Float64Array(nSteps * 2 + 1));
       const LocalVolatility = Array.from({ length: nSteps }, () => new Float64Array(nSteps * 2 + 1));
 
-      const dt = T / nSteps;
-      const u = Math.exp(v * Math.sqrt(2 * dt));
-      const d = 1 / u;
-      const Df = Math.exp(-r * dt);
+      const dt = T / nSteps, u = Math.exp(v * Math.sqrt(2 * dt)), d = 1 / u, Df = Math.exp(-r * dt);
       ArrowDebreu[0][0] = 1;
 
       for (let n = 0; n < nSteps; n++) {
         for (let i = 0; i <= n * 2; i++) {
           let Sum = 0;
           const Si1 = S * Math.pow(u, Math.max(i - n, 0)) * Math.pow(d, Math.max(n - i, 0));
-          const Si = Si1 * d;
-          const Si2 = Si1 * u;
-          const Fi = Si1 * Math.exp(b * dt);
+          const Si = Si1 * d, Si2 = Si1 * u, Fi = Si1 * Math.exp(b * dt);
           const vi = Math.max(0.01, v + (S - Si1) * Skew);
           let pi = 0, qi = 0;
 
@@ -2426,17 +2423,14 @@
             ArrowDebreu[n + 1][i] = qi * ArrowDebreu[n][i] * Df;
           } else if (n > 0 && i === n * 2) {
             ArrowDebreu[n + 1][i] = UpProbability[n][i - 2] * ArrowDebreu[n][i - 2] * Df +
-              (1 - UpProbability[n][i - 1] - DownProbability[n][i - 1]) * ArrowDebreu[n][i - 1] * Df +
-              qi * ArrowDebreu[n][i] * Df;
+              (1 - UpProbability[n][i - 1] - DownProbability[n][i - 1]) * ArrowDebreu[n][i - 1] * Df + qi * ArrowDebreu[n][i] * Df;
             ArrowDebreu[n + 1][i + 1] = UpProbability[n][i - 1] * ArrowDebreu[n][i - 1] * Df + (1 - pi - qi) * ArrowDebreu[n][i] * Df;
             ArrowDebreu[n + 1][i + 2] = pi * ArrowDebreu[n][i] * Df;
           } else if (n > 0 && i === 1) {
-            ArrowDebreu[n + 1][i] = (1 - UpProbability[n][i - 1] - DownProbability[n][i - 1]) * ArrowDebreu[n][i - 1] * Df +
-              qi * ArrowDebreu[n][i] * Df;
+            ArrowDebreu[n + 1][i] = (1 - UpProbability[n][i - 1] - DownProbability[n][i - 1]) * ArrowDebreu[n][i - 1] * Df + qi * ArrowDebreu[n][i] * Df;
           } else {
             ArrowDebreu[n + 1][i] = UpProbability[n][i - 2] * ArrowDebreu[n][i - 2] * Df +
-              (1 - UpProbability[n][i - 1] - DownProbability[n][i - 1]) * ArrowDebreu[n][i - 1] * Df +
-              qi * ArrowDebreu[n][i] * Df;
+              (1 - UpProbability[n][i - 1] - DownProbability[n][i - 1]) * ArrowDebreu[n][i - 1] * Df + qi * ArrowDebreu[n][i] * Df;
           }
         }
       }
@@ -2445,14 +2439,10 @@
       const iIdx = Math.min(sIdx * 2, Math.max(0, Math.round(STATEi)));
 
       const z = ReturnFlag === "p" ? -1 : 1;
-      for (let i = 0; i <= 2 * nSteps; i++) {
-        OptionValueNode[i] = Math.max(0, z * (S * Math.pow(u, Math.max(i - nSteps, 0)) * Math.pow(d, Math.max(nSteps - i, 0)) - X));
-      }
+      for (let i = 0; i <= 2 * nSteps; i++) OptionValueNode[i] = Math.max(0, z * (S * Math.pow(u, Math.max(i - nSteps, 0)) * Math.pow(d, Math.max(nSteps - i, 0)) - X));
       for (let n = nSteps - 1; n >= 0; n--) {
         for (let i = 0; i <= n * 2; i++) {
-          OptionValueNode[i] = (UpProbability[n][i] * OptionValueNode[i + 2] +
-            (1 - UpProbability[n][i] - DownProbability[n][i]) * OptionValueNode[i + 1] +
-            DownProbability[n][i] * OptionValueNode[i]) * Df;
+          OptionValueNode[i] = (UpProbability[n][i] * OptionValueNode[i + 2] + (1 - UpProbability[n][i] - DownProbability[n][i]) * OptionValueNode[i + 1] + DownProbability[n][i] * OptionValueNode[i]) * Df;
         }
       }
 
@@ -2462,40 +2452,24 @@
       else if (ReturnFlag === "LVni") value = LocalVolatility[sIdx][iIdx];
       else if (ReturnFlag === "ADni") value = ArrowDebreu[sIdx][iIdx];
 
-      return {
-        value,
-        optionPrice: OptionValueNode[0],
-        DownProbability,
-        UpProbability,
-        LocalVolatility,
-        ArrowDebreu,
-        nSteps,
-        sIdx,
-        iIdx
-      };
+      return { value, optionPrice: OptionValueNode[0], DownProbability, UpProbability, LocalVolatility, ArrowDebreu, nSteps, sIdx, iIdx };
     }
 
     function MonteCarloStandardSim(CallPutFlag, S, X, T, r, b, v, nStepsInput, nSimInput) {
       const nSteps = Math.min(252, Math.max(1, Math.round(nStepsInput)));
       const nSimulations = Math.min(20000, Math.max(100, Math.round(nSimInput)));
-      const dt = T / nSteps;
-      const Drift = (b - (v * v) / 2) * dt;
-      const vSqrdt = v * Math.sqrt(dt);
-      const z = CallPutFlag === "c" ? 1 : -1;
-      const Df = Math.exp(-r * T);
+      const dt = T / nSteps, Drift = (b - (v * v) / 2) * dt, vSqrdt = v * Math.sqrt(dt);
+      const z = CallPutFlag === "c" ? 1 : -1, Df = Math.exp(-r * T);
 
       let Sum = 0, SumSq = 0;
       const terminalPrices = new Float64Array(nSimulations);
       const samplePaths = [];
-      const maxPathsToSave = 25;
-
       for (let i = 0; i < nSimulations; i++) {
         let St = S;
-        const recordPath = i < maxPathsToSave;
+        const recordPath = i < 25;
         const path = recordPath ? [S] : null;
         for (let j = 0; j < nSteps; j++) {
-          const eps = NormInv(Math.random());
-          St = St * Math.exp(Drift + vSqrdt * eps);
+          St = St * Math.exp(Drift + vSqrdt * NormInv(Math.random()));
           if (recordPath) path.push(St);
         }
         if (recordPath) samplePaths.push(path);
@@ -2504,34 +2478,24 @@
         Sum += payoff;
         SumSq += payoff * payoff;
       }
-
       const mean = Sum / nSimulations;
       const variance = Math.max(0, (SumSq / nSimulations) - mean * mean);
-      const stdErr = Math.sqrt(variance / nSimulations);
-      return { price: mean, stdErr, terminalPrices, samplePaths, nSteps, nSimulations };
+      return { price: mean, stdErr: Math.sqrt(variance / nSimulations), terminalPrices, samplePaths, nSteps, nSimulations };
     }
 
     function MonteCarloAsianSpreadSim(CallPutFlag, S1, S2, X, T, r, b1, b2, v1, v2, rho, nStepsInput, nSimInput) {
       const nSteps = Math.min(252, Math.max(1, Math.round(nStepsInput)));
       const nSimulations = Math.min(15000, Math.max(100, Math.round(nSimInput)));
-      const dt = T / nSteps;
-      const Drift1 = (b1 - (v1 * v1) / 2) * dt;
-      const Drift2 = (b2 - (v2 * v2) / 2) * dt;
-      const v1Sqrdt = v1 * Math.sqrt(dt);
-      const v2Sqrdt = v2 * Math.sqrt(dt);
-      const rhoComp = Math.sqrt(Math.max(0, 1 - rho * rho));
-      const z = CallPutFlag === "c" ? 1 : -1;
-      const Df = Math.exp(-r * T);
+      const dt = T / nSteps, Drift1 = (b1 - (v1 * v1) / 2) * dt, Drift2 = (b2 - (v2 * v2) / 2) * dt;
+      const v1Sqrdt = v1 * Math.sqrt(dt), v2Sqrdt = v2 * Math.sqrt(dt), rhoComp = Math.sqrt(Math.max(0, 1 - rho * rho));
+      const z = CallPutFlag === "c" ? 1 : -1, Df = Math.exp(-r * T);
 
       let Sum = 0, SumSq = 0;
       const terminalSpreads = new Float64Array(nSimulations);
       const sampleSpreadPaths = [];
-      const maxPathsToSave = 25;
-
       for (let i = 0; i < nSimulations; i++) {
-        let Average1 = 0, Average2 = 0;
-        let St1 = S1, St2 = S2;
-        const recordPath = i < maxPathsToSave;
+        let Average1 = 0, Average2 = 0, St1 = S1, St2 = S2;
+        const recordPath = i < 25;
         const path = recordPath ? [S1 - S2] : null;
         for (let j = 0; j < nSteps; j++) {
           const Epsilon1 = NormInv(Math.random());
@@ -2543,29 +2507,36 @@
           if (recordPath) path.push(St1 - St2);
         }
         if (recordPath) sampleSpreadPaths.push(path);
-        Average1 /= nSteps;
-        Average2 /= nSteps;
-        const spread = Average1 - Average2;
+        const spread = (Average1 / nSteps) - (Average2 / nSteps);
         terminalSpreads[i] = spread;
         const payoff = Df * Math.max(z * (spread - X), 0);
         Sum += payoff;
         SumSq += payoff * payoff;
       }
-
       const mean = Sum / nSimulations;
       const variance = Math.max(0, (SumSq / nSimulations) - mean * mean);
-      const stdErr = Math.sqrt(variance / nSimulations);
-      return { price: mean, stdErr, terminalPrices: terminalSpreads, samplePaths: sampleSpreadPaths, nSteps, nSimulations };
+      return { price: mean, stdErr: Math.sqrt(variance / nSimulations), terminalPrices: terminalSpreads, samplePaths: sampleSpreadPaths, nSteps, nSimulations };
     }
 
     /* ============================================================================
-       3. MODEL REGISTRY (8 CATEGORIES, 46 MODELS)
+       3. CATEGORY COLOR METADATA & 46 MODELS REGISTRY
        ============================================================================ */
+    const CATEGORY_META = {
+      "1. 基礎歐式與希臘字母": { color: "#38bdf8", bg: "rgba(56, 189, 248, 0.14)", border: "rgba(56, 189, 248, 0.35)" },
+      "2. 美式選擇權模型": { color: "#10b981", bg: "rgba(16, 185, 129, 0.14)", border: "rgba(16, 185, 129, 0.35)" },
+      "3. 複合、選擇者與員工認股權": { color: "#a855f7", bg: "rgba(168, 85, 247, 0.14)", border: "rgba(168, 85, 247, 0.35)" },
+      "4. 雙資產與彩虹選擇權": { color: "#f59e0b", bg: "rgba(245, 158, 11, 0.14)", border: "rgba(245, 158, 11, 0.35)" },
+      "5. 回望與極端價差選擇權": { color: "#ec4899", bg: "rgba(236, 72, 153, 0.14)", border: "rgba(236, 72, 153, 0.35)" },
+      "6. 障礙與數位二元選擇權": { color: "#f43f5e", bg: "rgba(244, 63, 94, 0.14)", border: "rgba(244, 63, 94, 0.35)" },
+      "7. 亞式、外匯與利率債券模型": { color: "#14b8a6", bg: "rgba(20, 184, 166, 0.14)", border: "rgba(20, 184, 166, 0.35)" },
+      "8. 數值樹狀模型與蒙地卡羅模擬": { color: "#6366f1", bg: "rgba(99, 102, 241, 0.14)", border: "rgba(99, 102, 241, 0.35)" }
+    };
+
     const CP_OPTS = [{ v: "c", l: "買權 (Call)" }, { v: "p", l: "賣權 (Put)" }];
     const AE_OPTS = [{ v: "e", l: "歐式 (European)" }, { v: "a", l: "美式 (American)" }];
 
     const MODELS = [
-      // Category 1: 基礎歐式與希臘字母
+      // 1. 基礎歐式與希臘字母
       {
         id: "bs73", cat: "1. 基礎歐式與希臘字母", name: "Black-Scholes (1973) 股票選擇權", fn: "BlackScholes",
         desc: "經典無股利歐式股票選擇權定價模型，同步計算完整希臘字母解析解。",
@@ -2577,10 +2548,11 @@
           { k: "r", l: "無風險利率", sym: "r", min: 0, max: 0.25, step: 0.005, def: 0.05 },
           { k: "v", l: "年化波動率", sym: "v", min: 0.02, max: 1.5, step: 0.01, def: 0.25 }
         ],
-        calc: p => {
-          const val = BlackScholes(p.cp, p.S, p.X, p.T, p.r, p.v);
-          return { value: val, greeks: getGreeks(p.cp, p.S, p.X, p.T, p.r, p.r, p.v), intrinsic: Math.max(0, p.cp === "c" ? p.S - p.X : p.X - p.S) };
-        }
+        calc: p => ({
+          value: BlackScholes(p.cp, p.S, p.X, p.T, p.r, p.v),
+          greeks: getGreeks(p.cp, p.S, p.X, p.T, p.r, p.r, p.v),
+          intrinsic: Math.max(0, p.cp === "c" ? p.S - p.X : p.X - p.S)
+        })
       },
       {
         id: "merton73", cat: "1. 基礎歐式與希臘字母", name: "Merton (1973) 股價指數選擇權", fn: "Merton73",
@@ -2637,7 +2609,7 @@
       },
       {
         id: "gbs", cat: "1. 基礎歐式與希臘字母", name: "廣義 Black-Scholes & 全套 Greeks", fn: "GBlackScholes",
-        desc: "透過持有成本參數 b 統一涵蓋股票 (b=r)、指數 (b=r-q)、期貨 (b=0) 與外匯 (b=r-rf)，並計算 Delta/Gamma/Theta/Vega/Rho/Carry。",
+        desc: "透過持有成本參數 b 統一涵蓋股票 (b=r)、指數 (b=r-q)、期貨 (b=0) 與外匯 (b=r-rf)，並計算全套 Greeks。",
         params: [
           { k: "cp", l: "選擇權類型", sym: "Flag", type: "select", def: "c", opts: CP_OPTS },
           { k: "S", l: "標的資產價格", sym: "S", min: 10, max: 300, step: 0.5, def: 100 },
@@ -2705,7 +2677,7 @@
         calc: p => ({ value: MiltersenSwartz(p.cp, p.Pt, p.S, p.X, p.t1, p.T2, p.v, p.vE, p.vf, p.rhoSe, p.rhoSf, p.rhoef, p.Kappae, p.Kappaf) })
       },
 
-      // Category 2: 美式選擇權近似與解析解
+      // 2. 美式選擇權模型
       {
         id: "baw", cat: "2. 美式選擇權模型", name: "Barone-Adesi & Whaley (1987) 美式近似", fn: "BAWAmericanApprox",
         desc: "採用二次近似與牛頓-拉弗森法求解提早履約臨界股價之快速美式選擇權定價模型。",
@@ -2721,13 +2693,7 @@
         calc: p => {
           const am = BAWAmericanApprox(p.cp, p.S, p.X, p.T, p.r, p.b, p.v);
           const eu = GBlackScholes(p.cp, p.S, p.X, p.T, p.r, p.b, p.v);
-          return {
-            value: am,
-            metrics: [
-              { l: "歐式基準價值", v: eu.toFixed(4) },
-              { l: "提早履約溢價", v: Math.max(0, am - eu).toFixed(4) }
-            ]
-          };
+          return { value: am, metrics: [{ l: "歐式基準價", v: eu.toFixed(4) }, { l: "提早履約溢價", v: Math.max(0, am - eu).toFixed(4) }] };
         }
       },
       {
@@ -2745,13 +2711,7 @@
         calc: p => {
           const am = BSAmericanApprox(p.cp, p.S, p.X, p.T, p.r, p.b, p.v);
           const eu = GBlackScholes(p.cp, p.S, p.X, p.T, p.r, p.b, p.v);
-          return {
-            value: am,
-            metrics: [
-              { l: "歐式基準價值", v: eu.toFixed(4) },
-              { l: "提早履約溢價", v: Math.max(0, am - eu).toFixed(4) }
-            ]
-          };
+          return { value: am, metrics: [{ l: "歐式基準價", v: eu.toFixed(4) }, { l: "提早履約溢價", v: Math.max(0, am - eu).toFixed(4) }] };
         }
       },
       {
@@ -2769,7 +2729,7 @@
         calc: p => ({ value: RollGeskeWhaley(p.S, p.X, Math.min(p.t1, p.T - 0.01), p.T, p.r, p.d, p.v) })
       },
 
-      // Category 3: 複合、選擇者與員工認股權
+      // 3. 複合、選擇者與員工認股權
       {
         id: "eso", cat: "3. 複合、選擇者與員工認股權", name: "員工認股權證 (Executive Stock Option)", fn: "Executive",
         desc: "納入員工年化離職／沒收率 λ 指數折現調整之認股權評價。",
@@ -2885,7 +2845,7 @@
         calc: p => ({ value: ExtendibleWriter(p.cp, p.S, p.X1, p.X2, Math.min(p.t1, p.T - 0.01), p.T, p.r, p.b, p.v) })
       },
 
-      // Category 4: 雙資產與彩虹選擇權
+      // 4. 雙資產與彩虹選擇權
       {
         id: "euexchange", cat: "4. 雙資產與彩虹選擇權", name: "Margrabe 歐式資產交換選擇權", fn: "EuropeanExchangeOption",
         desc: "到期時以數量 Q2 之資產 2 交換數量 Q1 之資產 1 的歐式交換選擇權。",
@@ -3005,7 +2965,7 @@
         calc: p => ({ value: ExchangeExchangeOption(Number(p.tf), p.S, p.S2, p.q, Math.min(p.t1, p.T - 0.02), p.T, p.r, p.b1, p.b2, p.v, p.v2, p.rho) })
       },
 
-      // Category 5: 回望與極端價差選擇權
+      // 5. 回望與極端價差選擇權
       {
         id: "floatlb", cat: "5. 回望與極端價差選擇權", name: "浮動履約價回望選擇權 (Floating Lookback)", fn: "FloatingStrikeLookback",
         desc: "買權以存續期間最低價 SMin 為履約價，賣權以最高價 SMax 為履約價。",
@@ -3091,7 +3051,7 @@
         calc: p => ({ value: ExtremeSpreadOption(Number(p.tf), p.S, Math.min(p.S, p.SMin), Math.max(p.S, p.SMax), Math.min(p.t1, p.T - 0.02), p.T, p.r, p.b, p.v) })
       },
 
-      // Category 6: 障礙與數位二元選擇權
+      // 6. 障礙與數位二元選擇權
       {
         id: "stdbarrier", cat: "6. 障礙與數位二元選擇權", name: "標準單一障礙選擇權 (Standard Barrier)", fn: "StandardBarrier",
         desc: "包含觸及生效 (In) 與觸及失效 (Out) 共 8 種上下限組合及現金補償 K。",
@@ -3145,16 +3105,11 @@
         desc: "障礙監控僅限於前期 [0, t1] (Type A) 或後期 [t1, T2] (Type B1/B2)。",
         params: [
           { k: "tf", l: "部分期間類型", sym: "Type", type: "select", def: "cdoA", opts: [
-            { v: "cdoA", l: "cdoA: 前期向下失效買權" },
-            { v: "cuoA", l: "cuoA: 前期向上失效買權" },
-            { v: "pdoA", l: "pdoA: 前期向下失效賣權" },
-            { v: "puoA", l: "puoA: 前期向上失效賣權" },
-            { v: "coB1", l: "coB1: 後期雙邊失效買權" },
-            { v: "poB1", l: "poB1: 後期雙邊失效賣權" },
-            { v: "cdoB2", l: "cdoB2: 後期向下失效買權" },
-            { v: "cuoB2", l: "cuoB2: 後期向上失效買權" },
-            { v: "pdoB2", l: "pdoB2: 後期向下失效賣權" },
-            { v: "puoB2", l: "puoB2: 後期向上失效賣權" }
+            { v: "cdoA", l: "cdoA: 前期向下失效買權" }, { v: "cuoA", l: "cuoA: 前期向上失效買權" },
+            { v: "pdoA", l: "pdoA: 前期向下失效賣權" }, { v: "puoA", l: "puoA: 前期向上失效賣權" },
+            { v: "coB1", l: "coB1: 後期雙邊失效買權" }, { v: "poB1", l: "poB1: 後期雙邊失效賣權" },
+            { v: "cdoB2", l: "cdoB2: 後期向下失效買權" }, { v: "cuoB2", l: "cuoB2: 後期向上失效買權" },
+            { v: "pdoB2", l: "pdoB2: 後期向下失效賣權" }, { v: "puoB2", l: "puoB2: 後期向上失效賣權" }
           ]},
           { k: "S", l: "標的價格", sym: "S", min: 10, max: 300, step: 0.5, def: 100 },
           { k: "X", l: "履約價格", sym: "X", min: 10, max: 300, step: 0.5, def: 100 },
@@ -3221,10 +3176,8 @@
         desc: "結合前期障礙監控 [0, t1] 與後期回望極值結算 [t1, T2] 之複合奇異選擇權。",
         params: [
           { k: "tf", l: "回望障礙類型", sym: "Type", type: "select", def: "cuo", opts: [
-            { v: "cuo", l: "cuo: 向上失效回望買權" },
-            { v: "cui", l: "cui: 向上生效回望買權" },
-            { v: "pdo", l: "pdo: 向下失效回望賣權" },
-            { v: "pdi", l: "pdi: 向下生效回望賣權" }
+            { v: "cuo", l: "cuo: 向上失效回望買權" }, { v: "cui", l: "cui: 向上生效回望買權" },
+            { v: "pdo", l: "pdo: 向下失效回望賣權" }, { v: "pdi", l: "pdi: 向下生效回望賣權" }
           ]},
           { k: "S", l: "標的價格", sym: "S", min: 10, max: 300, step: 0.5, def: 100 },
           { k: "X", l: "履約價格", sym: "X", min: 10, max: 300, step: 0.5, def: 100 },
@@ -3248,13 +3201,7 @@
         ],
         calc: p => {
           const adjH = DiscreteAdjustedBarrier(p.S, p.H, p.v, p.dt);
-          return {
-            value: adjH,
-            metrics: [
-              { l: "名目障礙 H", v: p.H.toFixed(4) },
-              { l: "調整幅度", v: (adjH - p.H).toFixed(4) }
-            ]
-          };
+          return { value: adjH, metrics: [{ l: "名目障礙 H", v: p.H.toFixed(4) }, { l: "調整幅度", v: (adjH - p.H).toFixed(4) }] };
         }
       },
       {
@@ -3262,10 +3209,8 @@
         desc: "觸及與失效不再為單一價格點，而是隨資產進入區間 [L, U] 之深度線性漸進生效或失效。",
         params: [
           { k: "tf", l: "軟性障礙類型", sym: "Type", type: "select", def: "cdi", opts: [
-            { v: "cdi", l: "cdi: 向下漸進生效買權" },
-            { v: "cdo", l: "cdo: 向下漸進失效買權" },
-            { v: "pui", l: "pui: 向上漸進生效賣權" },
-            { v: "puo", l: "puo: 向上漸進失效賣權" }
+            { v: "cdi", l: "cdi: 向下漸進生效買權" }, { v: "cdo", l: "cdo: 向下漸進失效買權" },
+            { v: "pui", l: "pui: 向上漸進生效賣權" }, { v: "puo", l: "puo: 向上漸進失效賣權" }
           ]},
           { k: "S", l: "標的價格", sym: "S", min: 10, max: 300, step: 0.5, def: 100 },
           { k: "X", l: "履約價格", sym: "X", min: 10, max: 300, step: 0.5, def: 100 },
@@ -3380,7 +3325,7 @@
         calc: p => ({ value: BinaryBarrier(Math.round(p.tf), p.S, p.X, p.H, p.K, p.T, p.r, p.b, p.v, Number(p.eta), Number(p.phi)) })
       },
 
-      // Category 7: 亞式、外匯與利率債券選擇權
+      // 7. 亞式、外匯與利率債券模型
       {
         id: "geomasian", cat: "7. 亞式、外匯與利率債券模型", name: "幾何平均亞式選擇權 (Geometric Asian)", fn: "GeometricAverageRateOption",
         desc: "基於連續幾何平均價格之精確解析解，支援已過觀察期 (T - T2) 與已實現均價 SA。",
@@ -3535,14 +3480,11 @@
         calc: p => {
           const tau = Math.max(p.tau, p.T + 0.1);
           const bondP = p.F * VasicekBondPrice(0, tau, p.r, p.theta, p.kappa, p.v);
-          return {
-            value: VasicekBondOption(p.cp, p.F, p.X, tau, p.T, p.r, p.theta, p.kappa, p.v),
-            metrics: [{ l: "標的零息債現值", v: bondP.toFixed(4) }]
-          };
+          return { value: VasicekBondOption(p.cp, p.F, p.X, tau, p.T, p.r, p.theta, p.kappa, p.v), metrics: [{ l: "標的零息債現值", v: bondP.toFixed(4) }] };
         }
       },
 
-      // Category 8: 數值樹狀模型與蒙地卡羅模擬
+      // 8. 數值樹狀模型與蒙地卡羅模擬
       {
         id: "crr", cat: "8. 數值樹狀模型與蒙地卡羅模擬", name: "CRR 二元樹模型 (Binomial Tree)", fn: "CRRBinomial",
         desc: "Cox-Ross-Rubinstein 離散時間二元樹，支援歐式與美式選擇權之向後歸納法評價。",
@@ -3569,10 +3511,8 @@
         params: [
           { k: "ae", l: "履約方式", sym: "Style", type: "select", def: "a", opts: AE_OPTS },
           { k: "tf", l: "失效障礙類型", sym: "Type", type: "select", def: "cdo", opts: [
-            { v: "cdo", l: "cdo: 向下失效買權" },
-            { v: "cuo", l: "cuo: 向上失效買權" },
-            { v: "pdo", l: "pdo: 向下失效賣權" },
-            { v: "puo", l: "puo: 向上失效賣權" }
+            { v: "cdo", l: "cdo: 向下失效買權" }, { v: "cuo", l: "cuo: 向上失效買權" },
+            { v: "pdo", l: "pdo: 向下失效賣權" }, { v: "puo", l: "puo: 向上失效賣權" }
           ]},
           { k: "S", l: "標的價格", sym: "S", min: 10, max: 300, step: 0.5, def: 100 },
           { k: "X", l: "履約價格", sym: "X", min: 10, max: 300, step: 0.5, def: 100 },
@@ -3605,13 +3545,7 @@
         calc: p => {
           const val = ConvertibleBond(p.ae, p.S, p.X, p.T, Math.min(p.t1, p.T), p.r, p.k, p.q, p.v, p.F, p.Coupon, Math.round(p.n));
           const parity = (p.F / p.X) * p.S;
-          return {
-            value: val,
-            metrics: [
-              { l: "轉換價值 (Parity)", v: parity.toFixed(2) },
-              { l: "轉換溢價率", v: (((val - parity) / parity) * 100).toFixed(2) + "%" }
-            ]
-          };
+          return { value: val, metrics: [{ l: "轉換價值 (Parity)", v: parity.toFixed(2) }, { l: "轉換溢價率", v: (((val - parity) / parity) * 100).toFixed(2) + "%" }] };
         }
       },
       {
@@ -3722,9 +3656,9 @@
             value: sim.price,
             mcData: sim,
             metrics: [
-              { l: "標準誤 (StdErr)", v: sim.stdErr.toFixed(4) },
+              { l: "標準誤 (SE)", v: sim.stdErr.toFixed(4) },
               { l: "95% 信賴區間", v: `[${ciLow.toFixed(2)}, ${ciHigh.toFixed(2)}]` },
-              { l: "解析解參考價", v: bs.toFixed(4) }
+              { l: "解析解基準", v: bs.toFixed(4) }
             ]
           };
         }
@@ -3756,7 +3690,7 @@
             value: sim.price,
             mcData: sim,
             metrics: [
-              { l: "標準誤 (StdErr)", v: sim.stdErr.toFixed(4) },
+              { l: "標準誤 (SE)", v: sim.stdErr.toFixed(4) },
               { l: "95% 信賴區間", v: `[${ciLow.toFixed(2)}, ${ciHigh.toFixed(2)}]` }
             ]
           };
@@ -3766,23 +3700,27 @@
 
     function getGreeks(cp, S, X, T, r, b, v) {
       return [
-        { name: "Delta (Δ)", val: GDelta(cp, S, X, T, r, b, v).toFixed(4) },
-        { name: "Gamma (Γ)", val: GGamma(S, X, T, r, b, v).toFixed(4) },
-        { name: "Theta (Θ/年)", val: GTheta(cp, S, X, T, r, b, v).toFixed(4) },
-        { name: "Vega (ν)", val: GVega(S, X, T, r, b, v).toFixed(4) },
-        { name: "Rho (ρ)", val: GRho(cp, S, X, T, r, b, v).toFixed(4) },
-        { name: "Carry", val: GCarry(cp, S, X, T, r, b, v).toFixed(4) }
+        { name: "Delta (Δ)", val: GDelta(cp, S, X, T, r, b, v).toFixed(4), color: "#38bdf8" },
+        { name: "Gamma (Γ)", val: GGamma(S, X, T, r, b, v).toFixed(4), color: "#10b981" },
+        { name: "Theta (Θ/年)", val: GTheta(cp, S, X, T, r, b, v).toFixed(4), color: "#f43f5e" },
+        { name: "Vega (ν)", val: GVega(S, X, T, r, b, v).toFixed(4), color: "#f59e0b" },
+        { name: "Rho (ρ)", val: GRho(cp, S, X, T, r, b, v).toFixed(4), color: "#a855f7" },
+        { name: "Carry", val: GCarry(cp, S, X, T, r, b, v).toFixed(4), color: "#94a3b8" }
       ];
     }
 
     /* ============================================================================
-       4. APPLICATION STATE & UI RENDERING
+       4. APPLICATION STATE, ACCORDION SIDEBAR & COMPACT UI RENDERER
        ============================================================================ */
     let currentModel = MODELS[0];
     let currentParams = {};
     let currentAxis = "S";
     let lastResult = null;
     let hoverRatio = null;
+
+    // Track expanded categories in Accordion Menu
+    const allCategories = [...new Set(MODELS.map(m => m.cat))];
+    const expandedCategories = new Set([MODELS[0].cat]);
 
     const sidebar = document.getElementById("sidebar");
     const sidebarBackdrop = document.getElementById("sidebarBackdrop");
@@ -3794,9 +3732,7 @@
 
     function initDefaults(model) {
       currentParams = {};
-      model.params.forEach(p => {
-        currentParams[p.k] = p.def;
-      });
+      model.params.forEach(p => { currentParams[p.k] = p.def; });
     }
 
     function openDrawer() {
@@ -3814,6 +3750,17 @@
     document.getElementById("btnOpenDrawer").addEventListener("click", openDrawer);
     document.getElementById("btnCloseDrawer").addEventListener("click", closeDrawer);
     sidebarBackdrop.addEventListener("click", closeDrawer);
+
+    // Accordion Expand All / Collapse All
+    document.getElementById("btnExpandAll").addEventListener("click", () => {
+      allCategories.forEach(c => expandedCategories.add(c));
+      renderSidebar(modelSearchEl.value);
+    });
+
+    document.getElementById("btnCollapseAll").addEventListener("click", () => {
+      expandedCategories.clear();
+      renderSidebar(modelSearchEl.value);
+    });
 
     // Mobile Bottom Tabs
     const tabParams = document.getElementById("tabParams");
@@ -3839,30 +3786,63 @@
     tabParams.addEventListener("click", () => setMobileTab("params"));
     tabResults.addEventListener("click", () => setMobileTab("results"));
 
-    // Render Sidebar Model List
+    // Render Accordion Category Sidebar
     function renderSidebar(filter = "") {
       const q = filter.trim().toLowerCase();
       const grouped = {};
+      let visibleCount = 0;
+
       MODELS.forEach(m => {
         if (q && !m.name.toLowerCase().includes(q) && !m.fn.toLowerCase().includes(q) && !m.cat.toLowerCase().includes(q)) {
           return;
         }
         if (!grouped[m.cat]) grouped[m.cat] = [];
         grouped[m.cat].push(m);
+        visibleCount++;
       });
 
+      const catKeys = Object.keys(grouped);
+      document.getElementById("modelCounter").textContent = `${catKeys.length} 分類 / ${visibleCount} 模型`;
       modelListEl.innerHTML = "";
-      Object.entries(grouped).forEach(([cat, items]) => {
-        const groupDiv = document.createElement("div");
-        groupDiv.className = "cat-group";
-        groupDiv.innerHTML = `
-          <div class="cat-header">
-            <span>${cat}</span>
-            <span class="cat-count">${items.length}</span>
+
+      catKeys.forEach(cat => {
+        const items = grouped[cat];
+        const meta = CATEGORY_META[cat] || { color: "#38bdf8", bg: "rgba(56, 189, 248, 0.14)", border: "rgba(56, 189, 248, 0.35)" };
+        const isExpanded = q.length > 0 || expandedCategories.has(cat);
+
+        const accDiv = document.createElement("div");
+        accDiv.className = "cat-accordion" + (isExpanded ? " expanded" : "");
+
+        const triggerBtn = document.createElement("button");
+        triggerBtn.type = "button";
+        triggerBtn.className = "cat-trigger";
+        triggerBtn.setAttribute("aria-expanded", String(isExpanded));
+        triggerBtn.innerHTML = `
+          <div class="cat-trigger-left">
+            <span class="cat-dot" style="background:${meta.color}; box-shadow: 0 0 8px ${meta.color};"></span>
+            <span class="cat-name">${cat}</span>
+          </div>
+          <div class="cat-trigger-right">
+            <span class="cat-badge" style="color:${meta.color}; background:${meta.bg}; border-color:${meta.border};">${items.length}</span>
+            <span class="cat-arrow">▶</span>
           </div>
         `;
+
+        triggerBtn.addEventListener("click", () => {
+          if (expandedCategories.has(cat)) {
+            expandedCategories.delete(cat);
+          } else {
+            expandedCategories.add(cat);
+          }
+          renderSidebar(modelSearchEl.value);
+        });
+
+        const bodyDiv = document.createElement("div");
+        bodyDiv.className = "cat-body";
+
         items.forEach(m => {
           const btn = document.createElement("button");
+          btn.type = "button";
           btn.className = "model-item" + (m.id === currentModel.id ? " active" : "");
           btn.innerHTML = `
             <span class="model-item-name">${m.name}</span>
@@ -3872,9 +3852,12 @@
             selectModel(m.id);
             closeDrawer();
           });
-          groupDiv.appendChild(btn);
+          bodyDiv.appendChild(btn);
         });
-        modelListEl.appendChild(groupDiv);
+
+        accDiv.appendChild(triggerBtn);
+        accDiv.appendChild(bodyDiv);
+        modelListEl.appendChild(accDiv);
       });
     }
 
@@ -3884,6 +3867,7 @@
       const found = MODELS.find(m => m.id === id);
       if (!found) return;
       currentModel = found;
+      expandedCategories.add(currentModel.cat);
       initDefaults(currentModel);
 
       document.getElementById("topModelName").textContent = currentModel.name;
@@ -3914,8 +3898,7 @@
               ${p.opts.map(o => `<option value="${o.v}" ${String(currentParams[p.k]) === String(o.v) ? "selected" : ""}>${o.l}</option>`).join("")}
             </select>
           `;
-          const sel = div.querySelector("select");
-          sel.addEventListener("change", e => {
+          div.querySelector("select").addEventListener("change", e => {
             const val = isNaN(Number(e.target.value)) ? e.target.value : Number(e.target.value);
             currentParams[p.k] = val;
             recalculateAndRender();
@@ -3943,10 +3926,27 @@
           sliderInput.addEventListener("input", e => syncVal(e.target.value));
           numInput.addEventListener("input", e => syncVal(e.target.value));
         }
-
         paramsContainer.appendChild(div);
       });
     }
+
+    // Scenario Presets
+    document.getElementById("presetStrip").addEventListener("click", e => {
+      const btn = e.target.closest(".preset-btn");
+      if (!btn) return;
+      const mode = btn.dataset.preset;
+      const isCall = currentParams.cp !== "p";
+      if ("S" in currentParams && "X" in currentParams) {
+        if (mode === "itm") currentParams.S = isCall ? Math.round(currentParams.X * 1.15) : Math.round(currentParams.X * 0.85);
+        else if (mode === "atm") currentParams.S = currentParams.X;
+        else if (mode === "otm") currentParams.S = isCall ? Math.round(currentParams.X * 0.85) : Math.round(currentParams.X * 1.15);
+      }
+      if (mode === "highvol" && "v" in currentParams) {
+        currentParams.v = 0.45;
+      }
+      renderParams();
+      recalculateAndRender();
+    });
 
     document.getElementById("btnResetParams").addEventListener("click", () => {
       initDefaults(currentModel);
@@ -3954,19 +3954,35 @@
       recalculateAndRender();
     });
 
-    document.getElementById("btnResimulate").addEventListener("click", () => {
-      recalculateAndRender();
+    document.getElementById("btnResimulate").addEventListener("click", () => recalculateAndRender());
+
+    document.getElementById("btnCopyResult").addEventListener("click", () => {
+      if (!lastResult) return;
+      const summary = `[${currentModel.name}] Value = ${isFinite(lastResult.value) ? lastResult.value.toFixed(6) : "N/A"} | Params: ${JSON.stringify(currentParams)}`;
+      const ta = document.createElement("textarea");
+      ta.value = summary;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      const pill = document.getElementById("calcLatencyPill");
+      const orig = pill.textContent;
+      pill.textContent = "已複製數據!";
+      setTimeout(() => { pill.textContent = orig; }, 1400);
     });
 
     function recalculateAndRender() {
+      const t0 = performance.now();
       let res;
       try {
         res = currentModel.calc(currentParams);
       } catch (err) {
         res = { value: NaN };
       }
+      const elapsed = Math.max(0.05, performance.now() - t0).toFixed(2);
       lastResult = res;
 
+      document.getElementById("calcLatencyPill").textContent = `${elapsed} ms`;
       const valEl = document.getElementById("resultValue");
       const titleEl = document.getElementById("resultTitle");
 
@@ -3980,12 +3996,12 @@
 
       valEl.textContent = isFinite(res.value) ? res.value.toFixed(4) : "N/A";
 
-      // Sub metrics
+      // Compact Sub-metrics
       const subMetricsEl = document.getElementById("subMetrics");
       subMetricsEl.innerHTML = "";
       if (res.intrinsic !== undefined) {
-        subMetricsEl.innerHTML += `<div class="metric-chip"><span>內含價值 (Intrinsic)</span><span>${res.intrinsic.toFixed(4)}</span></div>`;
-        subMetricsEl.innerHTML += `<div class="metric-chip"><span>時間價值 (Time Value)</span><span>${Math.max(0, res.value - res.intrinsic).toFixed(4)}</span></div>`;
+        subMetricsEl.innerHTML += `<div class="metric-chip"><span>內含價值</span><span>${res.intrinsic.toFixed(4)}</span></div>`;
+        subMetricsEl.innerHTML += `<div class="metric-chip"><span>時間價值</span><span>${Math.max(0, res.value - res.intrinsic).toFixed(4)}</span></div>`;
       }
       if (res.metrics) {
         res.metrics.forEach(m => {
@@ -3993,7 +4009,7 @@
         });
       }
 
-      // Greeks
+      // Unified Greeks Strip
       const greeksSection = document.getElementById("greeksSection");
       const greeksGrid = document.getElementById("greeksGrid");
       if (res.greeks) {
@@ -4001,7 +4017,7 @@
         greeksGrid.innerHTML = res.greeks.map(g => `
           <div class="greek-box">
             <span class="greek-name">${g.name}</span>
-            <span class="greek-val">${g.val}</span>
+            <span class="greek-val" style="color:${g.color};">${g.val}</span>
           </div>
         `).join("");
       } else {
@@ -4011,21 +4027,21 @@
       // Implied Trinomial Tree Matrix
       const matrixCard = document.getElementById("matrixCard");
       if (res.impliedTreeData) {
-        matrixCard.style.display = "block";
+        matrixCard.style.display = "flex";
         renderImpliedMatrix(res.impliedTreeData);
       } else {
         matrixCard.style.display = "none";
       }
 
-      // Chart Controls visibility
+      // Chart Controls
       const chartAxisControls = document.getElementById("chartAxisControls");
       const chartTitle = document.getElementById("chartTitle");
       if (currentModel.isMonteCarlo) {
         chartAxisControls.style.display = "none";
-        chartTitle.textContent = "蒙地卡羅終端分佈與模擬路徑";
+        chartTitle.textContent = "蒙地卡羅模擬路徑與終端機率分佈";
       } else {
         chartAxisControls.style.display = "flex";
-        chartTitle.textContent = "價格敏感度分析曲線";
+        chartTitle.textContent = "價格敏感度與到期內含價值曲線";
       }
 
       requestAnimationFrame(drawChart);
@@ -4033,18 +4049,16 @@
 
     function renderImpliedMatrix(data) {
       const flag = currentParams.rfFlag;
-      let mat = data.LocalVolatility;
-      let label = "局部波動率矩陣 (Local Volatility %)";
-      let isPct = true;
+      let mat = data.LocalVolatility, label = "局部波動率矩陣 (Local Volatility %)", isPct = true;
       if (flag === "UPni") { mat = data.UpProbability; label = "上升轉移機率矩陣 (Up Probability)"; isPct = false; }
       else if (flag === "DPni") { mat = data.DownProbability; label = "下降轉移機率矩陣 (Down Probability)"; isPct = false; }
       else if (flag === "ADni") { mat = data.ArrowDebreu; label = "Arrow-Debreu 狀態價格矩陣"; isPct = false; }
 
       document.getElementById("matrixTitle").textContent = label;
-      document.getElementById("matrixBadge").textContent = `Highlight: (${data.sIdx}, ${data.iIdx})`;
+      document.getElementById("matrixBadge").textContent = `Node (${data.sIdx}, ${data.iIdx})`;
 
       const maxCols = Math.min(9, data.nSteps * 2 + 1);
-      let html = `<table class="matrix-table"><thead><tr><th>Step \\ State</th>`;
+      let html = `<table class="matrix-table"><thead><tr><th>Step \\ i</th>`;
       for (let i = 0; i < maxCols; i++) html += `<th>i=${i}</th>`;
       html += `</tr></thead><tbody>`;
 
@@ -4088,9 +4102,7 @@
 
       const ctx = mainCanvas.getContext("2d");
       ctx.scale(dpr, dpr);
-      const W = rect.width;
-      const H = rect.height;
-
+      const W = rect.width, H = rect.height;
       ctx.clearRect(0, 0, W, H);
 
       if (lastResult && lastResult.mcData) {
@@ -4101,14 +4113,13 @@
     }
 
     function drawSensitivityChart(ctx, W, H) {
-      const pad = { top: 24, right: 22, bottom: 34, left: 54 };
+      const pad = { top: 20, right: 20, bottom: 28, left: 52 };
       const plotW = W - pad.left - pad.right;
       const plotH = H - pad.top - pad.bottom;
 
       const axisKey = (currentAxis in currentParams) ? currentAxis : "S";
       const baseVal = currentParams[axisKey] || 100;
-      let minX = baseVal * 0.5;
-      let maxX = baseVal * 1.5;
+      let minX = baseVal * 0.5, maxX = baseVal * 1.5;
       if (axisKey === "v") { minX = 0.05; maxX = 1.0; }
       if (axisKey === "T") { minX = 0.05; maxX = Math.max(2.5, baseVal * 1.6); }
       if (minX >= maxX) { minX = 1; maxX = 200; }
@@ -4121,9 +4132,7 @@
         const x = minX + (maxX - minX) * (i / steps);
         const clone = { ...currentParams, [axisKey]: x };
         let y = 0;
-        try {
-          y = currentModel.calc(clone).value;
-        } catch (e) { y = 0; }
+        try { y = currentModel.calc(clone).value; } catch (e) { y = 0; }
         if (!isFinite(y)) y = 0;
         pts.push({ x, y });
         if (y < minY) minY = y;
@@ -4139,10 +4148,10 @@
       const toPxY = y => pad.top + plotH - ((y - minY) / (maxY - minY)) * plotH;
 
       // Grid lines
-      ctx.strokeStyle = "rgba(36, 49, 74, 0.75)";
+      ctx.strokeStyle = "rgba(37, 51, 77, 0.75)";
       ctx.lineWidth = 1;
       ctx.font = "11px ui-monospace, monospace";
-      ctx.fillStyle = "#64748b";
+      ctx.fillStyle = "#7c8ea8";
       ctx.textAlign = "right";
       ctx.textBaseline = "middle";
 
@@ -4161,19 +4170,33 @@
       for (let g = 0; g <= 4; g++) {
         const valX = minX + (maxX - minX) * (g / 4);
         const px = toPxX(valX);
-        ctx.fillText(valX.toFixed(axisKey === "S" ? 1 : 2), px, H - pad.bottom + 8);
+        ctx.fillText(valX.toFixed(axisKey === "S" ? 1 : 2), px, H - pad.bottom + 7);
+      }
+
+      // Intrinsic Payoff Dashed Reference when sweeping S
+      if (axisKey === "S" && "X" in currentParams && ("cp" in currentParams)) {
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = "rgba(245, 158, 11, 0.65)";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        pts.forEach((pt, idx) => {
+          const intr = Math.max(0, currentParams.cp === "p" ? currentParams.X - pt.x : pt.x - currentParams.X);
+          const px = toPxX(pt.x), py = toPxY(Math.min(maxY, intr));
+          if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+        ctx.setLineDash([]);
       }
 
       // Gradient fill under curve
       const grad = ctx.createLinearGradient(0, pad.top, 0, pad.top + plotH);
-      grad.addColorStop(0, "rgba(59, 130, 246, 0.32)");
-      grad.addColorStop(1, "rgba(59, 130, 246, 0.0)");
+      grad.addColorStop(0, "rgba(56, 189, 248, 0.34)");
+      grad.addColorStop(1, "rgba(56, 189, 248, 0.0)");
 
       ctx.beginPath();
       pts.forEach((pt, idx) => {
         const px = toPxX(pt.x), py = toPxY(pt.y);
-        if (idx === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
+        if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
       });
       ctx.lineTo(toPxX(pts[pts.length - 1].x), pad.top + plotH);
       ctx.lineTo(toPxX(pts[0].x), pad.top + plotH);
@@ -4181,24 +4204,22 @@
       ctx.fillStyle = grad;
       ctx.fill();
 
-      // Main line
+      // Main curve
       ctx.beginPath();
       pts.forEach((pt, idx) => {
         const px = toPxX(pt.x), py = toPxY(pt.y);
-        if (idx === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
+        if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
       });
-      ctx.strokeStyle = "#3b82f6";
+      ctx.strokeStyle = "#38bdf8";
       ctx.lineWidth = 2.5;
       ctx.stroke();
 
-      // Current parameter marker
+      // Active parameter marker
       if (baseVal >= minX && baseVal <= maxX && lastResult && isFinite(lastResult.value)) {
-        const curX = toPxX(baseVal);
-        const curY = toPxY(lastResult.value);
+        const curX = toPxX(baseVal), curY = toPxY(lastResult.value);
         ctx.setLineDash([4, 4]);
-        ctx.strokeStyle = "rgba(6, 182, 212, 0.65)";
-        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = "rgba(16, 185, 129, 0.7)";
+        ctx.lineWidth = 1.3;
         ctx.beginPath();
         ctx.moveTo(curX, pad.top);
         ctx.lineTo(curX, pad.top + plotH);
@@ -4206,11 +4227,11 @@
         ctx.setLineDash([]);
 
         ctx.beginPath();
-        ctx.arc(curX, curY, 5, 0, Math.PI * 2);
-        ctx.fillStyle = "#06b6d4";
+        ctx.arc(curX, curY, 5.5, 0, Math.PI * 2);
+        ctx.fillStyle = "#10b981";
         ctx.fill();
-        ctx.strokeStyle = "#fff";
-        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 1.8;
         ctx.stroke();
       }
 
@@ -4229,8 +4250,8 @@
           ctx.font = "bold 11px ui-monospace, monospace";
           const tw = ctx.measureText(tip).width + 14;
           const bx = Math.min(W - pad.right - tw, Math.max(pad.left, hx - tw / 2));
-          const by = Math.max(4, hy - 28);
-          ctx.fillStyle = "rgba(15, 22, 36, 0.92)";
+          const by = Math.max(4, hy - 26);
+          ctx.fillStyle = "rgba(11, 17, 32, 0.94)";
           ctx.strokeStyle = "#f59e0b";
           ctx.lineWidth = 1;
           ctx.fillRect(bx, by, tw, 20);
@@ -4244,48 +4265,39 @@
     }
 
     function drawMonteCarloChart(ctx, W, H, mc) {
-      // Left 55%: Sample Paths; Right 45%: Terminal Distribution Histogram
       const splitX = Math.floor(W * 0.56);
-      const pad = { top: 26, bottom: 30, left: 46, right: 16 };
-
-      // 1. Sample Paths
+      const pad = { top: 24, bottom: 26, left: 46, right: 14 };
       const pathW = splitX - pad.left - 12;
       const pathH = H - pad.top - pad.bottom;
+
       let pMin = Infinity, pMax = -Infinity;
-      mc.samplePaths.forEach(path => {
-        path.forEach(v => {
-          if (v < pMin) pMin = v;
-          if (v > pMax) pMax = v;
-        });
-      });
+      mc.samplePaths.forEach(path => path.forEach(v => { if (v < pMin) pMin = v; if (v > pMax) pMax = v; }));
       if (pMin === pMax) { pMin -= 1; pMax += 1; }
 
-      ctx.fillStyle = "#94a3b8";
+      ctx.fillStyle = "#cbd5e1";
       ctx.font = "bold 11px sans-serif";
       ctx.textAlign = "left";
-      ctx.fillText(`隨機模擬路徑抽樣 (${mc.samplePaths.length} 條)`, pad.left, 14);
+      ctx.fillText(`隨機模擬路徑抽樣 (${mc.samplePaths.length} 條)`, pad.left, 13);
 
-      const colors = ["#3b82f6", "#06b6d4", "#10b981", "#8b5cf6", "#f59e0b"];
+      const colors = ["#38bdf8", "#10b981", "#a855f7", "#f59e0b", "#3b82f6"];
       mc.samplePaths.forEach((path, idx) => {
         ctx.beginPath();
         path.forEach((val, stepIdx) => {
           const px = pad.left + (stepIdx / (path.length - 1)) * pathW;
           const py = pad.top + pathH - ((val - pMin) / (pMax - pMin)) * pathH;
-          if (stepIdx === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
+          if (stepIdx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
         });
         ctx.strokeStyle = colors[idx % colors.length] + "66";
-        ctx.lineWidth = 1.2;
+        ctx.lineWidth = 1.25;
         ctx.stroke();
       });
 
-      // Strike line X
       const strike = currentParams.X;
       if (strike >= pMin && strike <= pMax) {
         const sy = pad.top + pathH - ((strike - pMin) / (pMax - pMin)) * pathH;
         ctx.setLineDash([4, 4]);
-        ctx.strokeStyle = "#ef4444";
-        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = "#f43f5e";
+        ctx.lineWidth = 1.3;
         ctx.beginPath();
         ctx.moveTo(pad.left, sy);
         ctx.lineTo(pad.left + pathW, sy);
@@ -4293,14 +4305,13 @@
         ctx.setLineDash([]);
       }
 
-      // Y-axis labels for paths
-      ctx.fillStyle = "#64748b";
+      ctx.fillStyle = "#7c8ea8";
       ctx.font = "10px ui-monospace, monospace";
       ctx.textAlign = "right";
       ctx.fillText(pMax.toFixed(1), pad.left - 6, pad.top + 6);
       ctx.fillText(pMin.toFixed(1), pad.left - 6, pad.top + pathH);
 
-      // 2. Histogram of Terminal Values
+      // Right Histogram
       const histLeft = splitX + 12;
       const histW = W - histLeft - pad.right;
       const bins = 22;
@@ -4318,10 +4329,10 @@
       }
       const maxCount = Math.max(...counts, 1);
 
-      ctx.fillStyle = "#94a3b8";
+      ctx.fillStyle = "#cbd5e1";
       ctx.font = "bold 11px sans-serif";
       ctx.textAlign = "left";
-      ctx.fillText(`終端分佈 (N=${mc.nSimulations})`, histLeft, 14);
+      ctx.fillText(`終端機率分佈 (N=${mc.nSimulations})`, histLeft, 13);
 
       const barW = histW / bins;
       counts.forEach((c, b) => {
@@ -4330,23 +4341,22 @@
         const by = pad.top + pathH - bh;
         const binMid = tMin + (tMax - tMin) * ((b + 0.5) / bins);
         const inMoney = currentParams.cp === "p" ? binMid < strike : binMid > strike;
-        ctx.fillStyle = inMoney ? "rgba(16, 185, 129, 0.72)" : "rgba(59, 130, 246, 0.45)";
+        ctx.fillStyle = inMoney ? "rgba(16, 185, 129, 0.78)" : "rgba(56, 189, 248, 0.45)";
         ctx.fillRect(bx + 1, by, Math.max(1, barW - 2), bh);
       });
 
-      ctx.fillStyle = "#64748b";
+      ctx.fillStyle = "#7c8ea8";
       ctx.font = "10px ui-monospace, monospace";
       ctx.textAlign = "left";
-      ctx.fillText(tMin.toFixed(1), histLeft, H - pad.bottom + 14);
+      ctx.fillText(tMin.toFixed(1), histLeft, H - pad.bottom + 13);
       ctx.textAlign = "right";
-      ctx.fillText(tMax.toFixed(1), W - pad.right, H - pad.bottom + 14);
+      ctx.fillText(tMax.toFixed(1), W - pad.right, H - pad.bottom + 13);
     }
 
-    // Interactive Crosshair Events
     function updateHover(clientX) {
       if (currentModel.isMonteCarlo) return;
       const rect = mainCanvas.getBoundingClientRect();
-      const padLeft = 54, padRight = 22;
+      const padLeft = 52, padRight = 20;
       const relX = clientX - rect.left - padLeft;
       const plotW = rect.width - padLeft - padRight;
       if (plotW <= 0) return;
@@ -4361,11 +4371,9 @@
     }, { passive: true });
     mainCanvas.addEventListener("touchend", () => { hoverRatio = null; drawChart(); });
 
-    // ResizeObserver for Responsive Canvas
     const ro = new ResizeObserver(() => requestAnimationFrame(drawChart));
     ro.observe(canvasContainer);
 
-    // Boot Application
     selectModel("bs73");
   </script>
 </body>
