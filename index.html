@@ -55,12 +55,8 @@
       overflow-x: hidden;
     }
 
-    body.drawer-open {
-      overflow: hidden;
-    }
-
     /* =========================================================================
-       2. APP SHELL & ACCORDION SIDEBAR DRAWER
+       2. APP SHELL & NATIVE BLOCK SCROLLING ACCORDION DRAWER (iOS/Android Safe)
        ========================================================================= */
     .app-shell {
       display: flex;
@@ -90,15 +86,15 @@
       top: 0;
       left: 0;
       bottom: 0;
-      width: min(86vw, 330px);
-      height: 100vh;
-      height: 100dvh;
-      max-height: 100dvh;
+      width: min(88vw, 340px);
       background: var(--bg-panel);
       border-right: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
+      display: block;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      touch-action: pan-y;
       z-index: 1000;
       transform: translateX(-100%);
       transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
@@ -109,8 +105,15 @@
       transform: translateX(0);
     }
 
+    .sidebar-sticky-top {
+      position: sticky;
+      top: 0;
+      z-index: 15;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+    }
+
     .sidebar-header {
-      flex: 0 0 auto;
       padding: 12px 14px;
       background: linear-gradient(180deg, #151e31 0%, #111827 100%);
       border-bottom: 1px solid var(--border);
@@ -159,20 +162,19 @@
       background: var(--bg-card);
       border: 1px solid var(--border-bright);
       color: var(--text-secondary);
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 8px;
       display: grid;
       place-items: center;
       cursor: pointer;
       font-size: 15px;
       flex-shrink: 0;
+      touch-action: manipulation;
     }
 
     .sidebar-tools {
-      flex: 0 0 auto;
       padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -211,7 +213,7 @@
 
     .accordion-controls {
       display: flex;
-      gap: 4px;
+      gap: 5px;
     }
 
     .btn-mini {
@@ -220,9 +222,10 @@
       color: var(--text-secondary);
       font-size: 11px;
       font-weight: 600;
-      padding: 3px 8px;
+      padding: 4px 9px;
       border-radius: 6px;
       cursor: pointer;
+      touch-action: manipulation;
       transition: all 0.15s;
     }
 
@@ -232,28 +235,18 @@
       border-color: var(--accent-cyan);
     }
 
-    /* Accordion Category Navigation List */
+    /* Native Block Accordion Category List (No flex height:0 or overflow clipping) */
     .model-list {
-      flex: 1 1 auto;
-      min-height: 0;
-      height: 0;
-      overflow-y: auto;
-      overflow-x: hidden;
-      overscroll-behavior-y: contain;
-      -webkit-overflow-scrolling: touch;
-      touch-action: pan-y;
-      padding: 8px 10px calc(96px + env(safe-area-inset-bottom, 24px));
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+      display: block;
+      padding: 10px 10px calc(110px + env(safe-area-inset-bottom, 28px));
     }
 
     .cat-accordion {
-      flex: 0 0 auto;
+      display: block;
+      margin-bottom: 8px;
       border: 1px solid var(--border);
       border-radius: 10px;
       background: var(--bg-card-alt);
-      transition: border-color 0.15s;
     }
 
     .cat-accordion.expanded {
@@ -265,15 +258,15 @@
       width: 100%;
       background: transparent;
       border: none;
-      padding: 9px 10px;
+      padding: 11px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       cursor: pointer;
+      touch-action: manipulation;
       text-align: left;
       color: var(--text-primary);
-      transition: background 0.15s;
     }
 
     .cat-trigger:hover {
@@ -295,7 +288,7 @@
     }
 
     .cat-name {
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--text-primary);
       white-space: nowrap;
@@ -312,9 +305,9 @@
 
     .cat-badge {
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 700;
-      padding: 1px 6px;
+      padding: 1px 7px;
       border-radius: 999px;
       border: 1px solid transparent;
     }
@@ -333,32 +326,31 @@
 
     .cat-body {
       display: none;
-      max-height: none;
-      overflow: visible;
-      padding: 4px 6px 6px;
+      padding: 5px 6px 7px;
       border-top: 1px solid rgba(37, 51, 77, 0.7);
       background: rgba(9, 13, 22, 0.35);
-      flex-direction: column;
-      gap: 3px;
     }
 
     .cat-accordion.expanded .cat-body {
-      display: flex;
+      display: block;
     }
 
     .model-item {
+      display: block;
       width: 100%;
       text-align: left;
       background: transparent;
       border: 1px solid transparent;
       border-radius: 7px;
-      padding: 7px 9px;
+      padding: 8px 9px;
+      margin-bottom: 3px;
       color: var(--text-secondary);
       cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      transition: all 0.14s;
+      touch-action: manipulation;
+    }
+
+    .model-item:last-child {
+      margin-bottom: 0;
     }
 
     .model-item:hover {
@@ -373,15 +365,18 @@
     }
 
     .model-item-name {
+      display: block;
       font-size: 12.5px;
       font-weight: 600;
-      line-height: 1.3;
+      line-height: 1.35;
     }
 
     .model-item-fn {
+      display: block;
       font-family: var(--font-mono);
       font-size: 10.5px;
       color: var(--text-muted);
+      margin-top: 1px;
     }
 
     .model-item.active .model-item-fn {
@@ -1026,6 +1021,7 @@
         transform: none !important;
         box-shadow: none;
         height: 100vh;
+        overflow-y: auto;
       }
 
       .sidebar-backdrop,
@@ -1067,14 +1063,14 @@
       }
 
       .pane-params::-webkit-scrollbar,
-      .model-list::-webkit-scrollbar,
+      .sidebar::-webkit-scrollbar,
       .matrix-wrapper::-webkit-scrollbar {
         width: 5px;
         height: 5px;
       }
 
       .pane-params::-webkit-scrollbar-thumb,
-      .model-list::-webkit-scrollbar-thumb,
+      .sidebar::-webkit-scrollbar-thumb,
       .matrix-wrapper::-webkit-scrollbar-thumb {
         background: #2b3c5c;
         border-radius: 999px;
@@ -1087,26 +1083,28 @@
     <!-- Backdrop for Mobile/Tablet Drawer -->
     <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
 
-    <!-- Left Accordion Category Sidebar -->
+    <!-- Left Native Block-Scrolling Accordion Category Sidebar -->
     <aside id="sidebar" class="sidebar" aria-label="8大分類選擇權評價模型庫">
-      <div class="sidebar-header">
-        <div class="brand">
-          <div class="brand-icon">∂V</div>
-          <div>
-            <div class="brand-title">Quant Option Terminal</div>
-            <div class="brand-sub">46 Models • 8 Categories</div>
+      <div class="sidebar-sticky-top">
+        <div class="sidebar-header">
+          <div class="brand">
+            <div class="brand-icon">∂V</div>
+            <div>
+              <div class="brand-title">Quant Option Terminal</div>
+              <div class="brand-sub">46 Models • 8 Categories</div>
+            </div>
           </div>
+          <button type="button" id="btnCloseDrawer" class="btn-close-drawer" aria-label="關閉選單">✕</button>
         </div>
-        <button id="btnCloseDrawer" class="btn-close-drawer" aria-label="關閉選單">✕</button>
-      </div>
 
-      <div class="sidebar-tools">
-        <input id="modelSearch" class="search-input" type="search" placeholder="搜尋模型名稱或 VBA 函數..." />
-        <div class="sidebar-toolbar-row">
-          <span id="modelCounter" class="model-counter">8 大分類 / 46 模型</span>
-          <div class="accordion-controls">
-            <button id="btnExpandAll" class="btn-mini" title="展開全部 8 大分類">全部展開</button>
-            <button id="btnCollapseAll" class="btn-mini" title="收合全部分類">全部收合</button>
+        <div class="sidebar-tools">
+          <input id="modelSearch" class="search-input" type="search" placeholder="搜尋模型名稱或 VBA 函數..." />
+          <div class="sidebar-toolbar-row">
+            <span id="modelCounter" class="model-counter">8 大分類 / 46 模型</span>
+            <div class="accordion-controls">
+              <button type="button" id="btnExpandAll" class="btn-mini" title="展開全部 8 大分類">全部展開</button>
+              <button type="button" id="btnCollapseAll" class="btn-mini" title="收合全部分類">全部收合</button>
+            </div>
           </div>
         </div>
       </div>
@@ -1118,7 +1116,7 @@
     <div class="main-wrapper">
       <header class="topbar">
         <div class="topbar-left">
-          <button id="btnOpenDrawer" class="btn-menu" aria-label="開啟模型目錄">
+          <button type="button" id="btnOpenDrawer" class="btn-menu" aria-label="開啟模型目錄">
             <span>☰</span><span>選擇模型</span>
           </button>
           <div class="current-model-pill">
@@ -3745,13 +3743,11 @@
     function openDrawer() {
       sidebar.classList.add("open");
       sidebarBackdrop.classList.add("open");
-      document.body.classList.add("drawer-open");
     }
 
     function closeDrawer() {
       sidebar.classList.remove("open");
       sidebarBackdrop.classList.remove("open");
-      document.body.classList.remove("drawer-open");
     }
 
     document.getElementById("btnOpenDrawer").addEventListener("click", openDrawer);
@@ -3843,13 +3839,7 @@
             expandedCategories.delete(cat);
           }
           renderSidebar(modelSearchEl.value);
-          if (willExpand) {
-            requestAnimationFrame(() => {
-              const targetAcc = modelListEl.querySelector(`[data-cat="${CSS.escape(cat)}"]`);
-              if (targetAcc) {
-                targetAcc.scrollIntoView({ block: "nearest", behavior: "smooth" });
-              }
-            });
+        });
           }
         });
 
